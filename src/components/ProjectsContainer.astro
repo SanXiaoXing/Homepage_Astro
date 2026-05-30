@@ -1,0 +1,339 @@
+---
+const projects = [
+  {
+    id: 0,
+    title: 'Nebula',
+    subtitle: 'Blog',
+    tag: 'Writing · Growth',
+    description: 'My personal blog documenting technology insights, coding tutorials, and life reflections. A space where I share what I learn and how I grow.',
+    image: '/assets/projects/bg-1.png',
+    color: '#f59a44',
+    link: 'https://blog.sanxiaoxing.cn',
+  },
+  {
+    id: 1,
+    title: 'Constellation',
+    subtitle: 'Daily',
+    tag: 'Life · Tools',
+    description: 'My daily blog capturing tool discoveries, productivity tips, and funny moments from everyday life. Random thoughts and useful finds all in one place.',
+    image: '/assets/projects/bg-2.png',
+    color: '#6b8fa3',
+    link: 'https://happy.sanxiaoxing.cn',
+  },
+  {
+    id: 2,
+    title: 'Eclipse',
+    subtitle: 'Github',
+    tag: 'Open Source · Repos',
+    description: 'My GitHub homepage showcasing commit history, contributions, and curated repositories. Explore my open-source work and favorite projects.',
+    image: '/assets/projects/bg-3.png',
+    color: '#c08a6b',
+    link: 'https://github.com/SanXiaoXing',
+  },
+  {
+    id: 3,
+    title: 'Nova',
+    subtitle: 'ChatRoom',
+    tag: 'Social · Anonymous',
+    description: 'An anonymous chat room where you can join randomly generated rooms and chat freely. Meet strangers, share thoughts, and connect without revealing your identity.',
+    image: '/assets/projects/bg-4.png',
+    color: '#a36b8f',
+    link: 'https://room.sanxiaoxing.cn',
+  },
+];
+
+const totalProjects = projects.length;
+---
+
+<section id="projects" class="relative overflow-hidden">
+  <div class="relative h-[100vh]" id="projects-scroll">
+    <div class="sticky top-0 h-screen flex items-center overflow-hidden will-change-transform" id="projects-pin">
+      <div class="absolute inset-0 bg-bg z-0"></div>
+
+      <div class="absolute inset-0 z-[1] pointer-events-none will-change-auto" id="ambient-overlay" style="background: radial-gradient(ellipse at 50% 50%, rgba(245,154,68,0.06) 0%, transparent 60%);"></div>
+
+      <div class="relative z-10 w-full max-w-6xl mx-auto px-6 sm:px-12 py-16">
+        <div class="mb-14 sm:mb-20">
+          <span id="projects-label" class="text-gold text-sm tracking-[0.3em] uppercase font-medium">Projects</span>
+          <h2 id="projects-heading" class="font-emblema text-3xl sm:text-4xl lg:text-5xl leading-[1.1] mt-2 text-text">
+            <span class="projects-heading-word inline-block">Selected</span> <span class="projects-heading-word inline-block text-gold">Works</span>
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+          <div class="relative aspect-[4/3] w-full max-w-xl rounded-2xl overflow-hidden shadow-2xl shadow-black/40 ring-1 ring-white/5">
+            {
+              projects.map((p, i) => (
+                <div
+                  class="project-image absolute inset-0 will-change-transform will-change-opacity"
+                  id={`project-img-${i}`}
+                  style={`opacity: ${i === 0 ? 1 : 0}; visibility: ${i === 0 ? 'visible' : 'hidden'};`}
+                >
+                  <img
+                    src={p.image}
+                    alt={p.title}
+                    class="w-full h-full object-cover"
+                    loading={i === 0 ? 'eager' : 'lazy'}
+                    width="1920"
+                    height="1080"
+                  />
+                </div>
+              ))
+            }
+          </div>
+
+          <div class="relative min-h-[320px]">
+            {
+              projects.map((p, i) => (
+                <div
+                  class="project-slide absolute left-0 w-full will-change-transform will-change-opacity"
+                  id={`project-slide-${i}`}
+                  style={`opacity: ${i === 0 ? 1 : 0}; visibility: ${i === 0 ? 'visible' : 'hidden'};`}
+                >
+                  <div class="flex items-center gap-4 mb-6">
+                    <span class="text-5xl sm:text-6xl lg:text-7xl font-emblema text-gold/20 leading-none">
+                      {String(i + 1).padStart(2, '0')}
+                    </span>
+                    <span class="w-8 h-[1px] bg-gold/30"></span>
+                    <span class="text-xs tracking-[0.2em] uppercase text-muted-2">Project</span>
+                  </div>
+                  <h3 class="text-3xl sm:text-4xl lg:text-5xl font-emblema text-text leading-tight">
+                    {p.title}
+                    <span class="text-gold/60 ml-3 text-2xl sm:text-3xl">{p.subtitle}</span>
+                  </h3>
+                  <div class="mt-5">
+                    <span class="inline-block px-3 py-1 border border-gold/20 text-xs tracking-[0.15em] text-gold rounded-full">
+                      {p.tag}
+                    </span>
+                  </div>
+                  <p class="mt-7 text-muted leading-relaxed text-base sm:text-lg max-w-lg">
+                    {p.description}
+                  </p>
+                  <a
+                    href={p.link}
+                    class="mt-8 inline-flex items-center gap-2 px-6 py-3 bg-gold/10 hover:bg-gold/20 border border-gold/30 hover:border-gold/50 text-gold text-sm tracking-wider rounded-full transition-all duration-300"
+                  >
+                    <span>View Project</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                    </svg>
+                  </a>
+                </div>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+
+      <div class="absolute right-8 sm:right-12 top-1/2 -translate-y-1/2 z-30 hidden md:flex flex-col items-center gap-4">
+        {
+          projects.map((p, i) => (
+            <div
+              class="project-dot w-2 h-2 rounded-full cursor-pointer will-change-transform"
+              id={`project-dot-${i}`}
+              style={`background: ${i === 0 ? projects[0].color : 'rgba(255,255,255,0.15)'}; transform: scale(${i === 0 ? 1.5 : 1});`}
+              data-index={i}
+            ></div>
+          ))
+        }
+        <span class="text-muted-2 text-[10px] tracking-[0.2em] uppercase mt-2" id="project-counter">01 / 04</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script define:vars={{ projects }} is:inline>
+  (function () {
+    var currentIndex = 0;
+    var totalProjects = projects.length;
+    var ctx;
+    var _manualNav = false;
+
+    function updateProjectUI(index) {
+      if (index === currentIndex) return;
+
+      var oldIndex = currentIndex;
+      currentIndex = index;
+
+      var oldDot = document.getElementById('project-dot-' + oldIndex);
+      var newDot = document.getElementById('project-dot-' + index);
+      var counter = document.getElementById('project-counter');
+      var overlay = document.getElementById('ambient-overlay');
+
+      if (oldDot) {
+        gsap.set(oldDot, { background: 'rgba(255,255,255,0.15)', scale: 1 });
+      }
+      if (newDot) {
+        gsap.set(newDot, { background: projects[index].color, scale: 1.5 });
+      }
+
+      if (counter) {
+        counter.textContent = (index + 1).toString().padStart(2, '0') + ' / ' + totalProjects.toString().padStart(2, '0');
+      }
+
+      if (overlay) {
+        gsap.set(overlay, {
+          background: 'radial-gradient(ellipse at 70% 50%, rgba(' + hexToRgb(projects[index].color) + ',0.08) 0%, transparent 70%)'
+        });
+      }
+    }
+
+    function hexToRgb(hex) {
+      var r = parseInt(hex.slice(1, 3), 16);
+      var g = parseInt(hex.slice(3, 5), 16);
+      var b = parseInt(hex.slice(5, 7), 16);
+      return r + ',' + g + ',' + b;
+    }
+
+    function initTimeline() {
+      if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') return;
+
+      gsap.registerPlugin(ScrollTrigger);
+
+      var projectsSection = document.getElementById('projects');
+      var projectsLabel = document.getElementById('projects-label');
+      var headingWords = document.querySelectorAll('.projects-heading-word');
+
+      if (projectsSection && projectsLabel) {
+        gsap.fromTo(projectsLabel,
+          { y: 20, opacity: 0 },
+          {
+            y: 0, opacity: 1, duration: 0.6, ease: 'power3.out',
+            scrollTrigger: { trigger: projectsSection, start: 'top 80%', toggleActions: 'play none none none' }
+          }
+        );
+      }
+
+      if (projectsSection && headingWords.length > 0) {
+        gsap.fromTo(headingWords,
+          { y: 40, opacity: 0 },
+          {
+            y: 0, opacity: 1, duration: 0.8, stagger: 0.15, ease: 'power3.out',
+            scrollTrigger: { trigger: projectsSection, start: 'top 78%', toggleActions: 'play none none none' }
+          }
+        );
+      }
+
+      ctx = gsap.context(function () {
+        var tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: '#projects-scroll',
+            start: 'top top',
+            end: '+=100%',
+            pin: true,
+            pinSpacing: true,
+            scrub: 0.8,
+            invalidateOnRefresh: true,
+            anticipatePin: 1,
+            id: 'projects-trigger',
+            onUpdate: function(self) {
+              if (_manualNav) return;
+              var index = Math.floor(self.progress * (totalProjects - 1));
+              if (index !== currentIndex) {
+                updateProjectUI(index);
+              }
+            },
+          }
+        });
+
+        var stepSize = 1 / (totalProjects - 1);
+        var transDuration = 0.25;
+
+        for (var i = 1; i < totalProjects; i++) {
+          var at = (i - 0.5) * stepSize;
+
+          tl.to('#project-img-' + (i - 1), { autoAlpha: 0, duration: transDuration, ease: 'power2.inOut' }, at);
+          tl.fromTo('#project-img-' + i, { autoAlpha: 0 }, { autoAlpha: 1, duration: transDuration, ease: 'power2.inOut' }, at);
+
+          tl.to('#project-slide-' + (i - 1), { autoAlpha: 0, y: -20, duration: transDuration, ease: 'power2.inOut' }, at);
+          tl.fromTo('#project-slide-' + i, { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: transDuration, ease: 'power2.inOut' }, at);
+        }
+
+        ScrollTrigger.refresh();
+      });
+
+      window.addEventListener('beforeunload', cleanup);
+    }
+
+    function cleanup() {
+      if (ctx) {
+        ctx.revert();
+        ctx = null;
+      }
+      ScrollTrigger.getAll().forEach(function (st) { return st.kill(); });
+    }
+
+    document.addEventListener('click', function (e) {
+      var dot = e.target.closest('.project-dot');
+      if (dot) {
+        var index = parseInt(dot.getAttribute('data-index'));
+        if (!isNaN(index) && index !== currentIndex) {
+          updateProjectUI(index);
+          _manualNav = true;
+          var progress = index / (totalProjects - 1);
+          var st = ScrollTrigger.getAll().filter(function (t) {
+            return t.vars && t.vars.id === 'projects-trigger';
+          })[0];
+          if (!st) {
+            st = ScrollTrigger.getAll()[0];
+          }
+          if (st) {
+            st.scroll(st.start + progress * (st.end - st.start));
+          }
+          setTimeout(function () { _manualNav = false; }, 1500);
+        }
+      }
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
+        if (currentIndex < totalProjects - 1) {
+          e.preventDefault();
+          var nextIndex = currentIndex + 1;
+          updateProjectUI(nextIndex);
+          _manualNav = true;
+          var st = ScrollTrigger.getAll()[0];
+          if (st) {
+            var nextProgress = nextIndex / (totalProjects - 1);
+            st.scroll(st.start + nextProgress * (st.end - st.start));
+          }
+          setTimeout(function () { _manualNav = false; }, 1500);
+        }
+      } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+        if (currentIndex > 0) {
+          e.preventDefault();
+          var prevIndex = currentIndex - 1;
+          updateProjectUI(prevIndex);
+          _manualNav = true;
+          var st = ScrollTrigger.getAll()[0];
+          if (st) {
+            var prevProgress = prevIndex / (totalProjects - 1);
+            st.scroll(st.start + prevProgress * (st.end - st.start));
+          }
+          setTimeout(function () { _manualNav = false; }, 1500);
+        }
+      }
+    });
+
+    if (document.readyState === 'complete') {
+      initTimeline();
+    } else {
+      window.addEventListener('load', initTimeline);
+    }
+  })();
+</script>
+
+<style is:global>
+  .will-change-transform {
+    will-change: transform;
+  }
+  .will-change-opacity {
+    will-change: opacity;
+  }
+  .will-change-auto {
+    will-change: auto;
+  }
+  .projects-heading-word {
+    will-change: transform, opacity;
+  }
+</style>

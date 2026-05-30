@@ -1,0 +1,198 @@
+---
+---
+
+<section id="about" class="relative py-32 sm:py-40 overflow-hidden">
+  <div class="absolute inset-0 bg-gradient-to-b from-bg via-surface to-bg z-0"></div>
+
+  <div class="relative z-10 max-w-6xl mx-auto px-6">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20">
+      <div class="lg:col-span-5">
+        <div class="sticky top-32">
+          <span id="about-label" class="text-gold text-sm tracking-[0.3em] uppercase font-medium">About</span>
+          <h2 id="about-heading" class="font-emblema text-4xl sm:text-5xl lg:text-6xl leading-[1.1] mt-4 text-text">
+            <span class="about-heading-line block">A mind</span>
+            <span class="about-heading-line block text-gold">among</span>
+            <span class="about-heading-line block">the stars</span>
+          </h2>
+          <div id="about-divider" class="mt-8 w-12 h-[1px] bg-gold/50"></div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7 space-y-6 text-muted leading-relaxed scroll-text-content">
+        <p class="text-lg sm:text-xl text-text/80 font-light scroll-text">
+          Welcome to my corner of the digital cosmos. I build things that live at the intersection of
+          <span class="text-gold-light">creative vision</span> and
+          <span class="text-gold-light">technical craft</span>.
+        </p>
+        <p class="scroll-text">
+          From immersive web experiences to thoughtful product design, every project is an
+          opportunity to explore new territories. I believe great work emerges when you combine
+          rigorous engineering with a playful imagination.
+        </p>
+        <p class="scroll-text">
+          When I'm not pushing pixels or wrangling code, you'll find me chasing sunsets,
+          collecting vinyl, or reading about astrophysics — because sometimes the best ideas
+          come from looking up.
+        </p>
+
+        <div class="grid grid-cols-3 gap-6 pt-8 border-t border-white/5">
+          <div>
+            <span class="font-emblema text-2xl text-gold about-stat" data-target="4">0+</span>
+            <p class="text-xs text-muted-2 mt-1 tracking-wide uppercase">Years Building</p>
+          </div>
+          <div>
+            <span class="font-emblema text-2xl text-gold about-stat" data-target="12">0+</span>
+            <p class="text-xs text-muted-2 mt-1 tracking-wide uppercase">Projects Shipped</p>
+          </div>
+          <div>
+            <span class="font-emblema text-2xl text-gold">∞</span>
+            <p class="text-xs text-muted-2 mt-1 tracking-wide uppercase">Ideas in Orbit</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (function () {
+    function initScrollText() {
+      if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') return;
+
+      gsap.registerPlugin(ScrollTrigger);
+
+      var aboutSection = document.getElementById('about');
+      var label = document.getElementById('about-label');
+      var headingLines = document.querySelectorAll('.about-heading-line');
+      var divider = document.getElementById('about-divider');
+
+      if (aboutSection && label) {
+        gsap.fromTo(label,
+          { y: 20, opacity: 0 },
+          {
+            y: 0, opacity: 1, duration: 0.7, ease: 'power3.out',
+            scrollTrigger: { trigger: aboutSection, start: 'top 75%', toggleActions: 'play none none none' }
+          }
+        );
+      }
+
+      if (aboutSection && headingLines.length > 0) {
+        gsap.fromTo(headingLines,
+          { y: 50, opacity: 0 },
+          {
+            y: 0, opacity: 1, duration: 0.9, stagger: 0.18, ease: 'power3.out',
+            scrollTrigger: { trigger: aboutSection, start: 'top 72%', toggleActions: 'play none none none' }
+          }
+        );
+      }
+
+      if (aboutSection && divider) {
+        gsap.fromTo(divider,
+          { scaleX: 0, opacity: 0, transformOrigin: 'left center' },
+          {
+            scaleX: 1, opacity: 1, duration: 0.8, delay: 0.3, ease: 'power3.out',
+            scrollTrigger: { trigger: aboutSection, start: 'top 70%', toggleActions: 'play none none none' }
+          }
+        );
+      }
+
+      var stats = document.querySelectorAll('.about-stat');
+      stats.forEach(function (stat) {
+        var target = parseInt(stat.getAttribute('data-target'));
+        if (!target) return;
+        gsap.fromTo(stat,
+          { textContent: '0' },
+          {
+            textContent: target,
+            duration: 1.8,
+            ease: 'power2.out',
+            snap: { textContent: 1 },
+            scrollTrigger: {
+              trigger: stat,
+              start: 'top 85%',
+              toggleActions: 'play none none none',
+            },
+            onUpdate: function () {
+              stat.textContent = Math.round(stat.textContent) + '+';
+            }
+          }
+        );
+      });
+
+      var container = document.querySelector('.scroll-text-content');
+      if (!container) return;
+
+      var paragraphs = container.querySelectorAll('.scroll-text');
+      var allTargets = [];
+
+      paragraphs.forEach(function (p) {
+        var targets = [];
+        var fragment = document.createDocumentFragment();
+
+        Array.from(p.childNodes).forEach(function (node) {
+          if (node.nodeType === Node.TEXT_NODE && node.textContent.trim()) {
+            var words = node.textContent.split(/(\s+)/);
+            words.forEach(function (word) {
+              if (word.trim() === '' && /\s/.test(word)) {
+                fragment.appendChild(document.createTextNode(word));
+              } else if (word.trim()) {
+                var span = document.createElement('span');
+                span.className = 'word-reveal';
+                span.textContent = word;
+                fragment.appendChild(span);
+                targets.push(span);
+              } else {
+                fragment.appendChild(document.createTextNode(word));
+              }
+            });
+          } else if (node.nodeType === Node.ELEMENT_NODE) {
+            var clone = node.cloneNode(true);
+            clone.classList.add('inline-element');
+            fragment.appendChild(clone);
+            targets.push(clone);
+          } else {
+            fragment.appendChild(node.cloneNode(true));
+          }
+        });
+
+        p.innerHTML = '';
+        p.appendChild(fragment);
+        allTargets = allTargets.concat(targets);
+      });
+
+      if (allTargets.length === 0) return;
+
+      gsap.fromTo(allTargets,
+        { opacity: 0.15 },
+        {
+          opacity: 1,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: container,
+            start: 'top 80%',
+            end: 'bottom 20%',
+            scrub: 1.5,
+          },
+          stagger: {
+            each: 0.03,
+            from: 'start',
+          },
+        }
+      );
+
+      ScrollTrigger.refresh();
+    }
+
+    if (document.readyState === 'complete') {
+      initScrollText();
+    } else {
+      window.addEventListener('load', initScrollText);
+    }
+  })();
+</script>
+
+<style>
+  .word-reveal {
+    will-change: opacity;
+  }
+</style>

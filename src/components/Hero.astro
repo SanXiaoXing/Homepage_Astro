@@ -1,0 +1,281 @@
+---
+import BlurTextAnimation from './ui/blur-text-animation';
+
+const { scrollHint = false } = Astro.props;
+---
+
+<section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden">
+  <canvas id="hero-canvas" class="absolute inset-0 z-0 pointer-events-none"></canvas>
+  <div class="absolute inset-0 bg-gradient-to-b from-bg via-bg to-surface z-0"></div>
+
+  <div class="absolute inset-0 z-[1] pointer-events-none overflow-hidden" id="hero-effects">
+    <div class="hero-orb absolute w-72 h-72 rounded-full bg-gold/10 blur-[100px]" data-float="1" style="top:15%;left:5%"></div>
+    <div class="hero-orb absolute w-96 h-96 rounded-full bg-gold/5 blur-[120px]" data-float="2" style="top:25%;right:10%"></div>
+    <div class="hero-orb absolute w-48 h-48 rounded-full bg-white/5 blur-[80px]" data-float="3" style="bottom:30%;left:40%"></div>
+    <div class="hero-orb absolute w-64 h-64 rounded-full bg-gold-dark/10 blur-[90px]" data-float="1" style="top:60%;left:20%"></div>
+    <div class="hero-orb absolute w-56 h-56 rounded-full bg-gold-light/8 blur-[110px]" data-float="2" style="bottom:15%;right:25%"></div>
+
+    <div class="hero-ring absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[35vw] h-[35vw] max-w-[500px] max-h-[500px] rounded-full border border-gold/8"></div>
+    <div class="hero-ring absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[50vw] h-[50vw] max-w-[700px] max-h-[700px] rounded-full border border-gold/5"></div>
+
+    <div class="hero-particle absolute w-1 h-1 bg-gold/30 rounded-full" style="top:20%;left:15%"></div>
+    <div class="hero-particle absolute w-1.5 h-1.5 bg-white/20 rounded-full" style="top:35%;left:72%"></div>
+    <div class="hero-particle absolute w-1 h-1 bg-gold/25 rounded-full" style="top:55%;left:25%"></div>
+    <div class="hero-particle absolute w-1.5 h-1.5 bg-gold-light/20 rounded-full" style="top:42%;left:82%"></div>
+    <div class="hero-particle absolute w-1 h-1 bg-white/15 rounded-full" style="top:70%;left:50%"></div>
+    <div class="hero-particle absolute w-1 h-1 bg-gold/20 rounded-full" style="top:28%;left:48%"></div>
+    <div class="hero-particle absolute w-[3px] h-[3px] bg-gold/15 rounded-full" style="top:65%;left:65%"></div>
+    <div class="hero-particle absolute w-1 h-1 bg-white/10 rounded-full" style="top:15%;left:60%"></div>
+  </div>
+
+  <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-gold/20 to-transparent z-10"></div>
+
+  <div class="relative z-10 text-center px-6 max-w-6xl mx-auto">
+    <h1 id="hero-title" class="font-emblema text-[clamp(3.5rem,10vw,8rem)] leading-[1.1] tracking-[0.02em] text-text mb-6">
+      San<span class="text-gold">Xiao</span>Xing
+    </h1>
+
+    <div id="hero-subtitle">
+      <BlurTextAnimation
+        text="Code, design, and stories written among the stars. Every project is a constellation waiting to be discovered."
+        className="!min-h-0 !bg-transparent !p-0"
+        fontSize="text-lg sm:text-xl"
+        textColor="text-muted"
+        fontFamily="font-sans"
+        loop={false}
+        client:load
+      />
+    </div>
+  </div>
+
+  {
+    scrollHint && (
+      <div id="hero-scroll-hint" class="absolute bottom-10 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-3">
+        <span class="text-muted-2 text-xs tracking-[0.2em] uppercase">Scroll</span>
+        <div class="w-[18px] h-[28px] border border-muted-2/40 rounded-full flex justify-center pt-[5px]">
+          <div class="w-[2px] h-[7px] bg-gold/60 rounded-full animate-[scrollDot_1.8s_ease-in-out_infinite]"></div>
+        </div>
+      </div>
+    )
+  }
+</section>
+
+<script is:inline>
+  (function () {
+    var canvas = document.getElementById('hero-canvas');
+    if (!canvas) return;
+
+    var ctx = canvas.getContext('2d');
+    var time = 0;
+    var DPR = Math.min(window.devicePixelRatio || 1, 2);
+    var animId = null;
+
+    function resize() {
+      var w = window.innerWidth;
+      var h = window.innerHeight;
+      canvas.width = w * DPR;
+      canvas.height = h * DPR;
+      canvas.style.width = w + 'px';
+      canvas.style.height = h + 'px';
+    }
+
+    function animate() {
+      time += 0.003;
+      var w = window.innerWidth;
+      var h = window.innerHeight;
+
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.save();
+      ctx.scale(DPR, DPR);
+
+      ctx.lineWidth = 1;
+
+      var spacing = 60;
+      var cols = Math.ceil(w / spacing);
+      var rows = Math.ceil(h / spacing);
+
+      for (var i = 0; i < cols; i++) {
+        var x = i * spacing;
+        ctx.beginPath();
+        for (var y = 0; y < h; y += 3) {
+          var dx = Math.sin(y * 0.006 + time + i * 0.4) * 5;
+          var dy = Math.sin(x * 0.006 + time * 1.1) * 2;
+          if (y === 0) {
+            ctx.moveTo(x + dx, 0 + dy);
+          } else {
+            ctx.lineTo(x + dx, y + dy);
+          }
+        }
+        var a = 0.025 + Math.sin(i * 0.3 + time * 0.6) * 0.015;
+        ctx.strokeStyle = 'rgba(245, 154, 68, ' + a + ')';
+        ctx.stroke();
+      }
+
+      for (var i = 0; i < rows; i++) {
+        var y = i * spacing;
+        ctx.beginPath();
+        for (var x = 0; x < w; x += 3) {
+          var dy = Math.sin(x * 0.006 + time * 0.85 + i * 0.6) * 5;
+          var dx = Math.sin(y * 0.006 + time * 1.05) * 2;
+          if (x === 0) {
+            ctx.moveTo(0 + dx, y + dy);
+          } else {
+            ctx.lineTo(x + dx, y + dy);
+          }
+        }
+        var a = 0.015 + Math.sin(i * 0.35 + time * 0.5) * 0.01;
+        ctx.strokeStyle = 'rgba(255, 255, 255, ' + a + ')';
+        ctx.stroke();
+      }
+
+      var glowCount = 3;
+      for (var i = 0; i < glowCount; i++) {
+        var phase = i / glowCount;
+        var nx = (Math.sin(time * 0.15 + phase * 6.28) * 0.4 + 0.5) * w;
+        var ny = (Math.cos(time * 0.12 + phase * 4.71) * 0.4 + 0.5) * h;
+        var grad = ctx.createRadialGradient(nx, ny, 0, nx, ny, 120);
+        grad.addColorStop(0, 'rgba(245, 154, 68, 0.035)');
+        grad.addColorStop(0.5, 'rgba(245, 154, 68, 0.01)');
+        grad.addColorStop(1, 'rgba(245, 154, 68, 0)');
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(nx, ny, 120, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      ctx.restore();
+      animId = requestAnimationFrame(animate);
+    }
+
+    resize();
+    animate();
+    window.addEventListener('resize', resize);
+
+    function initHeroAnimations() {
+      if (typeof gsap === 'undefined') return;
+
+      var titleEl = document.getElementById('hero-title');
+      if (titleEl) {
+        var rawText = 'SanXiaoXing';
+        var goldStart = 3;
+        var goldEnd = 7;
+        titleEl.innerHTML = '';
+        rawText.split('').forEach(function (ch, i) {
+          var span = document.createElement('span');
+          span.className = 'hero-char';
+          span.textContent = ch;
+          span.style.display = 'inline-block';
+          span.style.willChange = 'transform, opacity';
+          if (i >= goldStart && i < goldEnd) {
+            span.style.color = 'var(--color-gold)';
+          }
+          titleEl.appendChild(span);
+        });
+
+        var chars = titleEl.querySelectorAll('.hero-char');
+        gsap.set(chars, { y: 80, opacity: 0 });
+        gsap.to(chars, {
+          y: 0,
+          opacity: 1,
+          duration: 0.7,
+          stagger: 0.06,
+          ease: 'power3.out',
+        });
+
+        var subtitle = document.getElementById('hero-subtitle');
+        if (subtitle) {
+          gsap.fromTo(subtitle,
+            { y: 30, opacity: 0 },
+            { y: 0, opacity: 1, duration: 1, delay: 0.5, ease: 'power3.out' }
+          );
+        }
+
+        var scrollHint = document.getElementById('hero-scroll-hint');
+        if (scrollHint) {
+          gsap.fromTo(scrollHint,
+            { y: 15, opacity: 0 },
+            { y: 0, opacity: 1, duration: 1, delay: 1, ease: 'power3.out' }
+          );
+        }
+      }
+
+      var orbs = document.querySelectorAll('.hero-orb');
+      orbs.forEach(function (orb) {
+        var ft = orb.getAttribute('data-float') || '1';
+        var r = ft === '1' ? 40 : ft === '2' ? 30 : 50;
+        var d = ft === '1' ? 8 : ft === '2' ? 10 : 12;
+        var sx = (Math.random() - 0.5) * r * 0.3;
+        var sy = (Math.random() - 0.5) * r * 0.3;
+        var ss = 0.92 + Math.random() * 0.16;
+
+        gsap.set(orb, { x: sx, y: sy, scale: ss });
+
+        gsap.to(orb, {
+          x: sx + (Math.random() - 0.5) * r,
+          y: sy + (Math.random() - 0.5) * r,
+          scale: ss + (Math.random() - 0.5) * 0.25,
+          duration: d,
+          repeat: -1,
+          yoyo: true,
+          ease: 'sine.inOut',
+        });
+      });
+
+      var rings = document.querySelectorAll('.hero-ring');
+      rings.forEach(function (ring, i) {
+        gsap.set(ring, { opacity: 0.3 + i * 0.1 });
+        gsap.to(ring, {
+          rotation: 360,
+          duration: 25 + i * 10,
+          repeat: -1,
+          ease: 'none',
+        });
+        gsap.to(ring, {
+          opacity: 0.5 + i * 0.1,
+          scale: 1.02 + i * 0.01,
+          duration: 4 + i * 2,
+          repeat: -1,
+          yoyo: true,
+          ease: 'sine.inOut',
+        });
+      });
+
+      var particles = document.querySelectorAll('.hero-particle');
+      particles.forEach(function (p) {
+        var ad = 6 + Math.random() * 8;
+        var tx = (Math.random() - 0.5) * 80;
+        var ty = (Math.random() - 0.5) * 60;
+
+        gsap.set(p, { opacity: 0.1 + Math.random() * 0.3 });
+
+        gsap.to(p, {
+          x: tx,
+          y: ty,
+          opacity: 0.5 + Math.random() * 0.4,
+          duration: ad,
+          repeat: -1,
+          yoyo: true,
+          ease: 'sine.inOut',
+          delay: Math.random() * ad,
+        });
+      });
+    }
+
+    if (document.readyState === 'complete') {
+      initHeroAnimations();
+    } else {
+      window.addEventListener('load', initHeroAnimations);
+    }
+  })();
+</script>
+
+<style>
+  @keyframes scrollDot {
+    0%, 100% { opacity: 1; transform: translateY(0); }
+    50% { opacity: 0.3; transform: translateY(7px); }
+  }
+
+  h1 {
+    text-shadow: 0 0 80px rgba(245, 154, 68, 0.08), 0 0 30px rgba(245, 154, 68, 0.04);
+  }
+</style>

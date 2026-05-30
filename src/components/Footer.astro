@@ -1,0 +1,282 @@
+---
+const socials = [
+  { name: 'GitHub', href: 'https://github.com/SanXiaoXing', icon: 'M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z' },
+  // { name: 'Twitter', href: '#', icon: 'M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z' },
+  { name: 'Email', href: 'mailto:sanxiaoxing@foxmail.com', icon: 'M22 6C22 4.9 21.1 4 20 4H4C2.9 4 2 4.9 2 6V18C2 19.1 2.9 20 4 20H20C21.1 20 22 19.1 22 18V6ZM20 6L12 11L4 6H20ZM20 18H4V8L12 13L20 8V18Z' },
+];
+---
+
+<div id="footer-curtain" class="relative h-screen w-full" style="clip-path:polygon(0% 0,100% 0%,100% 100%,0 100%)">
+  <footer id="contact" class="fixed bottom-0 left-0 flex h-screen w-full flex-col justify-between overflow-hidden bg-bg text-text footer-wrapper">
+    
+    <div class="footer-aurora absolute left-1/2 top-1/2 h-[60vh] w-[80vw] -translate-x-1/2 -translate-y-1/2 animate-footer-breathe rounded-[50%] blur-[80px] pointer-events-none z-0"></div>
+    <div class="footer-bg-grid absolute inset-0 z-0 pointer-events-none"></div>
+
+    <div id="footer-giant-text" class="footer-giant-text absolute -bottom-[1vh] left-1/2 -translate-x-1/2 whitespace-nowrap z-0 pointer-events-none select-none">
+      SanXiaoXing
+    </div>
+
+    <div class="absolute top-12 left-0 w-full overflow-hidden border-y border-white/5 bg-bg/60 backdrop-blur-md py-4 z-10 -rotate-2 scale-110 shadow-2xl">
+      <div class="flex w-max animate-footer-marquee text-xs md:text-sm font-bold tracking-[0.3em] text-muted-2 uppercase">
+        <div class="flex items-center space-x-12 px-6">
+          <span>Code</span> <span class="text-gold/60">✦</span>
+          <span>Design</span> <span class="text-gold/60">✦</span>
+          <span>Create</span> <span class="text-gold/60">✦</span>
+          <span>Innovate</span> <span class="text-gold/60">✦</span>
+          <span>Explore</span> <span class="text-gold/60">✦</span>
+          <span>Inspire</span> <span class="text-gold/60">✦</span>
+        </div>
+        <div class="flex items-center space-x-12 px-6">
+          <span>Code</span> <span class="text-gold/60">✦</span>
+          <span>Design</span> <span class="text-gold/60">✦</span>
+          <span>Create</span> <span class="text-gold/60">✦</span>
+          <span>Innovate</span> <span class="text-gold/60">✦</span>
+          <span>Explore</span> <span class="text-gold/60">✦</span>
+          <span>Inspire</span> <span class="text-gold/60">✦</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="relative z-10 flex flex-1 flex-col items-center justify-center px-6 mt-20 w-full max-w-5xl mx-auto">
+      <div id="footer-content">
+        <span class="text-gold text-sm tracking-[0.3em] uppercase font-medium">Contact</span>
+        <h2 class="footer-text-glow font-emblema text-4xl sm:text-5xl lg:text-7xl leading-[1.1] mt-4 text-text text-center">
+          Let's create
+          <br />
+          <span class="text-gold">something</span>
+          <br />
+          extraordinary
+        </h2>
+
+        <p class="mt-6 text-muted max-w-md mx-auto text-center">
+          Have a project in mind? I'm always open to new ideas and collaborations.
+        </p>
+
+        <div class="flex justify-center mt-10">
+          <a href="mailto:hello@sanxiaoxing.space" class="footer-glass-pill px-10 py-5 rounded-full text-gold font-bold text-sm md:text-base flex items-center gap-3 group" data-magnetic>
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 6C22 4.9 21.1 4 20 4H4C2.9 4 2 4.9 2 6V18C2 19.1 2.9 20 4 20H20C21.1 20 22 19.1 22 18V6ZM20 6L12 11L4 6H20ZM20 18H4V8L12 13L20 8V18Z" />
+            </svg>
+            Start a Conversation
+          </a>
+        </div>
+
+        <div class="flex items-center justify-center gap-4 mt-10" id="footer-links">
+          {
+            socials.map((s) => (
+              <a href={s.href} class="footer-glass-pill w-12 h-12 rounded-full flex items-center justify-center text-muted-2 hover:text-gold group" aria-label={s.name} data-magnetic>
+                <svg viewBox="0 0 24 24" class="w-5 h-5 fill-current transition-transform duration-300 group-hover:scale-110">
+                  <path d={s.icon} />
+                </svg>
+              </a>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+
+    <div class="relative z-20 w-full pb-8 px-6 md:px-12 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="text-muted-2 text-[10px] md:text-xs font-semibold tracking-widest uppercase order-2 md:order-1">
+        &copy; {new Date().getFullYear()} SanXiaoXing. All rights reserved.
+      </div>
+
+      <button onclick="window.scrollTo({top:0,behavior:'smooth'})" class="w-12 h-12 rounded-full footer-glass-pill flex items-center justify-center text-muted-2 hover:text-gold group order-3" data-magnetic>
+        <svg class="w-5 h-5 transform group-hover:-translate-y-1.5 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path>
+        </svg>
+      </button>
+    </div>
+  </footer>
+</div>
+
+<script is:inline>
+  (function () {
+    if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') return;
+
+    gsap.registerPlugin(ScrollTrigger);
+
+    var curtain = document.getElementById('footer-curtain');
+    var giantText = document.getElementById('footer-giant-text');
+    var content = document.getElementById('footer-content');
+    var links = document.getElementById('footer-links');
+
+    if (!curtain || !giantText || !content || !links) return;
+
+    var ctx = gsap.context(function () {
+      gsap.fromTo(giantText,
+        { y: '10vh', scale: 0.8, opacity: 0 },
+        {
+          y: '0vh', scale: 1, opacity: 1,
+          ease: 'power1.out',
+          scrollTrigger: {
+            trigger: curtain,
+            start: 'top 80%',
+            end: 'bottom bottom',
+            scrub: 1,
+          },
+        }
+      );
+
+      gsap.fromTo(content,
+        { y: 50, opacity: 0 },
+        {
+          y: 0, opacity: 1,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: curtain,
+            start: 'top 60%',
+            end: 'bottom bottom',
+            scrub: 1.2,
+          },
+        }
+      );
+
+      gsap.fromTo(links,
+        { y: 30, opacity: 0 },
+        {
+          y: 0, opacity: 1,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: curtain,
+            start: 'top 40%',
+            end: 'bottom bottom',
+            scrub: 1.2,
+          },
+        }
+      );
+
+      ScrollTrigger.refresh();
+    });
+
+    window.addEventListener('beforeunload', function () {
+      if (ctx) ctx.revert();
+    });
+
+    var magneticEls = document.querySelectorAll('[data-magnetic]');
+    magneticEls.forEach(function (el) {
+      el.addEventListener('mousemove', function (e) {
+        var rect = el.getBoundingClientRect();
+        var h = rect.width / 2;
+        var w = rect.height / 2;
+        var x = e.clientX - rect.left - h;
+        var y = e.clientY - rect.top - w;
+
+        gsap.to(el, {
+          x: x * 0.4,
+          y: y * 0.4,
+          rotationX: -y * 0.15,
+          rotationY: x * 0.15,
+          scale: 1.05,
+          ease: 'power2.out',
+          duration: 0.4,
+          overwrite: 'auto',
+        });
+      });
+
+      el.addEventListener('mouseleave', function () {
+        gsap.to(el, {
+          x: 0, y: 0,
+          rotationX: 0,
+          rotationY: 0,
+          scale: 1,
+          ease: 'elastic.out(1,0.3)',
+          duration: 1.2,
+        });
+      });
+    });
+  })();
+</script>
+
+<style>
+  .footer-wrapper {
+    font-family: 'Emblema One', 'Plus Jakarta Sans', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  @keyframes footer-breathe {
+    0% { transform: translate(-50%, -50%) scale(1); opacity: 0.6; }
+    100% { transform: translate(-50%, -50%) scale(1.1); opacity: 1; }
+  }
+
+  @keyframes footer-marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  @keyframes footer-heartbeat {
+    0%, 100% { transform: scale(1); }
+    15%, 45% { transform: scale(1.3); }
+    30% { transform: scale(1); }
+  }
+
+  .animate-footer-breathe {
+    animation: footer-breathe 8s ease-in-out infinite alternate;
+  }
+
+  .animate-footer-marquee {
+    animation: footer-marquee 40s linear infinite;
+  }
+
+  .animate-footer-heartbeat {
+    animation: footer-heartbeat 2s cubic-bezier(0.25, 1, 0.5, 1) infinite;
+  }
+
+  .footer-bg-grid {
+    background-size: 60px 60px;
+    background-image:
+      linear-gradient(to right, rgba(232, 223, 210, 0.03) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(232, 223, 210, 0.03) 1px, transparent 1px);
+    mask-image: linear-gradient(to bottom, transparent, black 30%, black 70%, transparent);
+    -webkit-mask-image: linear-gradient(to bottom, transparent, black 30%, black 70%, transparent);
+  }
+
+  .footer-aurora {
+    background: radial-gradient(
+      circle at 50% 50%,
+      rgba(245, 154, 68, 0.15) 0%,
+      rgba(253, 189, 110, 0.08) 40%,
+      transparent 70%
+    );
+  }
+
+  .footer-glass-pill {
+    background: linear-gradient(145deg, rgba(232, 223, 210, 0.03) 0%, rgba(232, 223, 210, 0.01) 100%);
+    box-shadow:
+      0 10px 30px -10px rgba(5, 5, 5, 0.5),
+      inset 0 1px 1px rgba(232, 223, 210, 0.1),
+      inset 0 -1px 2px rgba(5, 5, 5, 0.8);
+    border: 1px solid rgba(232, 223, 210, 0.08);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .footer-glass-pill:hover {
+    background: linear-gradient(145deg, rgba(232, 223, 210, 0.08) 0%, rgba(232, 223, 210, 0.02) 100%);
+    border-color: rgba(245, 154, 68, 0.4);
+    box-shadow:
+      0 20px 40px -10px rgba(5, 5, 5, 0.7),
+      inset 0 1px 1px rgba(245, 154, 68, 0.2);
+  }
+
+  .footer-giant-text {
+    font-size: 16vw;
+    line-height: 0.75;
+    font-weight: 900;
+    letter-spacing: -0.05em;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(232, 223, 210, 0.05);
+    background: linear-gradient(180deg, rgba(232, 223, 210, 0.08) 0%, transparent 60%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    font-family: 'Emblema One', serif;
+  }
+
+  .footer-text-glow {
+    background: linear-gradient(180deg, #e8dfd2 0%, rgba(232, 223, 210, 0.3) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: drop-shadow(0px 0px 20px rgba(245, 154, 68, 0.12));
+  }
+</style>

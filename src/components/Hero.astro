@@ -1,264 +1,346 @@
 ---
-import BlurTextAnimation from './ui/blur-text-animation';
-
-const { scrollHint = false } = Astro.props;
+const currentYear = new Date().getFullYear();
+const projectImages = [
+  { src: '/assets/projects/bg-1.png', label: 'Nebula', meta: 'Writing' },
+  { src: '/assets/projects/bg-2.png', label: 'Constellation', meta: 'Daily' },
+  { src: '/assets/projects/bg-3.png', label: 'Eclipse', meta: 'GitHub' },
+  { src: '/assets/projects/bg-4.png', label: 'Nova', meta: 'ChatRoom' },
+];
 ---
 
-<section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden">
-  <canvas id="hero-canvas" class="absolute inset-0 z-0 pointer-events-none"></canvas>
-  <div class="absolute inset-0 bg-gradient-to-b from-bg via-bg to-surface z-0"></div>
+<!-- Magazine Cover Hero with Subtly Faded Image Slideshow -->
+<section id="hero" class="relative min-h-[100dvh] overflow-hidden bg-bg">
 
-  <div class="absolute inset-0 z-[1] pointer-events-none overflow-hidden" id="hero-effects">
-    <div class="hero-orb absolute w-72 h-72 rounded-full bg-gold/10 blur-[100px]" data-float="1" style="top:15%;left:5%"></div>
-    <div class="hero-orb absolute w-96 h-96 rounded-full bg-gold/5 blur-[120px]" data-float="2" style="top:25%;right:10%"></div>
-    <div class="hero-orb absolute w-48 h-48 rounded-full bg-white/5 blur-[80px]" data-float="3" style="bottom:30%;left:40%"></div>
-    <div class="hero-orb absolute w-64 h-64 rounded-full bg-gold-dark/10 blur-[90px]" data-float="1" style="top:60%;left:20%"></div>
-    <div class="hero-orb absolute w-56 h-56 rounded-full bg-gold-light/8 blur-[110px]" data-float="2" style="bottom:15%;right:25%"></div>
+  <!-- Background Image Stack: 4 layered images that crossfade -->
+  <div class="absolute inset-0 z-0">
+    {
+      projectImages.map((img, i) => (
+        <div
+          class="hero-bg-slide absolute inset-0 will-change-transform will-change-opacity"
+          id={`hero-bg-${i}`}
+          data-index={i}
+          style={`opacity: ${i === 0 ? 1 : 0};`}
+        >
+          <img
+            src={img.src}
+            alt=""
+            aria-hidden="true"
+            class="hero-bg-img w-full h-full object-cover scale-110"
+            style="filter: grayscale(100%) contrast(95%) brightness(0.32);"
+            loading={i === 0 ? 'eager' : 'lazy'}
+            width="1920"
+            height="1080"
+          />
+        </div>
+      ))
+    }
 
-    <div class="hero-ring absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[35vw] h-[35vw] max-w-[500px] max-h-[500px] rounded-full border border-gold/8"></div>
-    <div class="hero-ring absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[50vw] h-[50vw] max-w-[700px] max-h-[700px] rounded-full border border-gold/5"></div>
-
-    <div class="hero-particle absolute w-1 h-1 bg-gold/30 rounded-full" style="top:20%;left:15%"></div>
-    <div class="hero-particle absolute w-1.5 h-1.5 bg-white/20 rounded-full" style="top:35%;left:72%"></div>
-    <div class="hero-particle absolute w-1 h-1 bg-gold/25 rounded-full" style="top:55%;left:25%"></div>
-    <div class="hero-particle absolute w-1.5 h-1.5 bg-gold-light/20 rounded-full" style="top:42%;left:82%"></div>
-    <div class="hero-particle absolute w-1 h-1 bg-white/15 rounded-full" style="top:70%;left:50%"></div>
-    <div class="hero-particle absolute w-1 h-1 bg-gold/20 rounded-full" style="top:28%;left:48%"></div>
-    <div class="hero-particle absolute w-[3px] h-[3px] bg-gold/15 rounded-full" style="top:65%;left:65%"></div>
-    <div class="hero-particle absolute w-1 h-1 bg-white/10 rounded-full" style="top:15%;left:60%"></div>
+    <!-- Heavy composite mask: lets images whisper through, but foreground wins -->
+    <div class="absolute inset-0 pointer-events-none" style="background: radial-gradient(ellipse 65% 55% at 30% 55%, rgba(8,8,8,0) 0%, rgba(8,8,8,0.45) 45%, rgba(8,8,8,0.92) 100%);"></div>
+    <div class="absolute inset-0 pointer-events-none bg-gradient-to-b from-bg/85 via-bg/15 to-bg/95"></div>
+    <div class="absolute inset-0 pointer-events-none bg-gradient-to-r from-bg/55 via-bg/65 to-bg"></div>
+    <div class="absolute inset-0 mix-blend-overlay opacity-25 pointer-events-none" style="background-image: url(&quot;data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E&quot;);"></div>
   </div>
 
-  <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-gold/20 to-transparent z-10"></div>
+  <!-- Subtle gold accent orb -->
+  <div class="absolute top-[25%] right-[12%] w-[28vw] h-[28vw] max-w-[420px] max-h-[420px] bg-gold/4 blur-[140px] rounded-full pointer-events-none z-[1]"></div>
 
-  <div class="relative z-10 text-center px-6 max-w-6xl mx-auto">
-    <h1 id="hero-title" class="font-emblema text-[clamp(3.5rem,10vw,8rem)] leading-[1.1] tracking-[0.02em] text-text mb-6">
-      San<span class="text-gold">Xiao</span>Xing
-    </h1>
+  <!-- Top bar: Issue / Date / Locale -->
+  <div class="absolute top-0 left-0 right-0 z-20 px-6 sm:px-12 pt-28 lg:pt-10 flex items-center justify-between text-[10px] tracking-[0.3em] uppercase">
+    <span id="hero-issue" class="text-muted opacity-0">Issue Nº 007 / {currentYear}</span>
+    <span id="hero-locale" class="text-muted hidden sm:inline opacity-0">Beijing / 73°N</span>
+  </div>
 
-    <div id="hero-subtitle">
-      <BlurTextAnimation
-        text="Code, design, and stories written among the stars. Every project is a constellation waiting to be discovered."
-        className="!min-h-0 !bg-transparent !p-0"
-        fontSize="text-lg sm:text-xl"
-        textColor="text-muted"
-        fontFamily="font-sans"
-        loop={false}
-        client:load
-      />
+  <!-- Main content: title anchored to bottom-left -->
+  <div class="relative z-10 min-h-[100dvh] flex items-end pt-32 lg:pt-20">
+    <div class="w-full max-w-[1600px] mx-auto px-6 sm:px-12 pb-36 lg:pb-44">
+      <div id="hero-eyebrow" class="flex items-center gap-3 mb-5 lg:mb-7 opacity-0">
+        <span class="w-8 h-px bg-gold"></span>
+        <span class="text-gold text-[10px] tracking-[0.4em] uppercase font-medium">A Personal Monograph</span>
+      </div>
+
+      <h1 class="font-emblema text-text leading-[0.9] tracking-[-0.04em] flex flex-wrap items-baseline gap-x-[0.18em]">
+        <span class="hero-line inline-block overflow-hidden align-baseline pb-1">
+          <span class="hero-line-inner inline-block text-[clamp(2.75rem,8vw,7.5rem)] leading-[0.9]">San</span>
+        </span>
+        <span class="hero-line inline-block overflow-hidden align-baseline pb-1">
+          <span class="hero-line-inner inline-block text-[clamp(2.75rem,8vw,7.5rem)] leading-[0.9] text-gold italic">Xiao</span>
+        </span>
+        <span class="hero-line inline-block overflow-hidden align-baseline pb-1">
+          <span class="hero-line-inner inline-block text-[clamp(2.75rem,8vw,7.5rem)] leading-[0.9]">Xing<span class="text-gold">.</span></span>
+        </span>
+      </h1>
     </div>
   </div>
 
-  {
-    scrollHint && (
-      <div id="hero-scroll-hint" class="absolute bottom-10 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-3">
-        <span class="text-muted-2 text-xs tracking-[0.2em] uppercase">Scroll</span>
-        <div class="w-[18px] h-[28px] border border-muted-2/40 rounded-full flex justify-center pt-[5px]">
-          <div class="w-[2px] h-[7px] bg-gold/60 rounded-full animate-[scrollDot_1.8s_ease-in-out_infinite]"></div>
-        </div>
+  <!-- Slide Index (right edge, fixed position) -->
+  <div id="hero-slide-index" class="hidden md:flex absolute right-6 lg:right-8 top-1/2 -translate-y-1/2 z-20 flex-col items-end gap-3 pointer-events-auto opacity-0">
+    <div class="flex items-center gap-2 mb-3">
+      <span class="text-[9px] tracking-[0.3em] uppercase text-muted-2">Index</span>
+      <span class="w-6 h-px bg-white/20"></span>
+    </div>
+
+    {
+      projectImages.map((img, i) => (
+        <button
+          type="button"
+          class={`hero-slide-btn group relative flex items-center gap-3 py-2 pl-3 pr-2 transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] ${i === 0 ? 'is-active' : ''}`}
+          id={`hero-slide-btn-${i}`}
+          data-index={i}
+          aria-label={`Show ${img.label}`}
+        >
+          <!-- active marker line -->
+          <span
+            class={`hero-slide-marker absolute left-0 top-1/2 -translate-y-1/2 w-px bg-gold transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]`}
+            style={`height: ${i === 0 ? '20px' : '0px'}; opacity: ${i === 0 ? 1 : 0};`}
+            id={`hero-slide-marker-${i}`}
+          ></span>
+
+          <!-- label + progress bar -->
+          <div class="flex flex-col items-end gap-1.5 min-w-[120px]">
+            <div class="flex items-baseline gap-2">
+              <span class={`text-xs tracking-[0.15em] uppercase transition-colors duration-500 ${i === 0 ? 'text-text' : 'text-muted-2 group-hover:text-muted'}`} id={`hero-slide-label-${i}`}>
+                {img.label}
+              </span>
+            </div>
+            <div class="relative h-px w-24 bg-white/12 overflow-hidden">
+              <div
+                class="hero-slide-progress absolute inset-y-0 left-0 bg-gold origin-left will-change-transform"
+                style={`transform: scaleX(${i === 0 ? 1 : 0});`}
+                id={`hero-slide-progress-${i}`}
+              ></div>
+            </div>
+          </div>
+        </button>
+      ))
+    }
+
+    <!-- Play/Pause -->
+    <div class="flex items-center gap-3 mt-3 pointer-events-auto">
+      <button id="hero-play-toggle" type="button" class="w-9 h-9 rounded-full border border-white/15 hover:border-gold/60 flex items-center justify-center text-muted-2 hover:text-gold transition-all duration-300" aria-label="Pause slideshow">
+        <svg class="w-3 h-3" id="hero-play-icon" fill="currentColor" viewBox="0 0 24 24">
+          <rect x="6" y="5" width="4" height="14" rx="1" />
+          <rect x="14" y="5" width="4" height="14" rx="1" />
+        </svg>
+        <svg class="w-3 h-3 hidden" id="hero-pause-icon" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M8 5v14l11-7z" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Bottom: subtitle + Enter CTA -->
+  <div class="absolute bottom-0 left-0 right-0 z-20 px-6 sm:px-12 pb-8 lg:pb-10">
+    <div class="max-w-[1600px] mx-auto flex items-end justify-between gap-6">
+      <div id="hero-subtitle" class="max-w-md opacity-0">
+        <p class="text-xs tracking-[0.25em] uppercase text-muted-2 mb-2">Chapter One</p>
+        <p class="text-sm sm:text-base text-text/70 leading-relaxed font-light">
+          Code, design, and stories written among the stars, a quiet catalogue of work, ideas, and unfinished dreams.
+        </p>
       </div>
-    )
-  }
+
+      <div id="hero-cta" class="flex items-center gap-5 opacity-0">
+        <a href="#about" class="text-muted-2 hover:text-text text-[10px] tracking-[0.25em] uppercase transition-colors duration-500 order-2 sm:order-1">
+          About &rarr;
+        </a>
+        <a href="#projects" class="group inline-flex items-center gap-3 px-5 py-3 bg-gold text-bg font-semibold text-xs tracking-[0.15em] uppercase rounded-full transition-all duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] hover:bg-gold-light active:scale-[0.97] order-1 sm:order-2">
+          <span>Enter</span>
+          <span class="w-6 h-6 rounded-full bg-black/15 flex items-center justify-center group-hover:translate-x-0.5 group-hover:scale-110 transition-transform duration-700 ease-[cubic-bezier(0.32,0.72,0,1)]">
+            <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m0 0l-6-6m6 6l-6 6" />
+            </svg>
+          </span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Side rail labels (xl only) -->
+  <div class="hidden xl:block absolute left-6 top-1/2 -translate-y-1/2 z-20">
+    <div id="hero-rail" class="flex flex-col items-center gap-6 opacity-0">
+      <span class="w-px h-12 bg-white/15"></span>
+      <span class="text-muted-2 text-[9px] tracking-[0.4em] uppercase [writing-mode:vertical-rl] rotate-180">SanXiaoXing &middot; Portfolio</span>
+      <span class="w-px h-12 bg-white/15"></span>
+    </div>
+  </div>
+
 </section>
 
-<script is:inline>
+<div class="section-divider w-full max-w-4xl mx-auto"></div>
+
+<script define:vars={{ projectImages }} is:inline>
   (function () {
-    var canvas = document.getElementById('hero-canvas');
-    if (!canvas) return;
+    var currentIndex = 0;
+    var slideDuration = 7.5;
+    var totalSlides = projectImages.length;
+    var isPaused = false;
+    var cycleTween = null;
+    var rafId = null;
 
-    var ctx = canvas.getContext('2d');
-    var time = 0;
-    var DPR = Math.min(window.devicePixelRatio || 1, 2);
-    var animId = null;
+    function setActiveSlideUI(index) {
+      for (var i = 0; i < totalSlides; i++) {
+        var isActive = i === index;
+        var marker = document.getElementById('hero-slide-marker-' + i);
+        var label = document.getElementById('hero-slide-label-' + i);
+        var progress = document.getElementById('hero-slide-progress-' + i);
+        var btn = document.getElementById('hero-slide-btn-' + i);
 
-    function resize() {
-      var w = window.innerWidth;
-      var h = window.innerHeight;
-      canvas.width = w * DPR;
-      canvas.height = h * DPR;
-      canvas.style.width = w + 'px';
-      canvas.style.height = h + 'px';
+        if (marker) {
+          marker.style.height = isActive ? '20px' : '0px';
+          marker.style.opacity = isActive ? '1' : '0';
+        }
+        if (label) {
+          label.classList.toggle('text-text', isActive);
+          label.classList.toggle('text-muted-2', !isActive);
+        }
+        if (btn) {
+          btn.classList.toggle('is-active', isActive);
+        }
+        // Note: do NOT touch progress fill here; that is driven by the timeline.
+      }
+
+      var labelEl = document.getElementById('hero-image-label');
+      var metaEl = document.getElementById('hero-image-meta-text');
+      if (labelEl) labelEl.textContent = projectImages[index].label;
+      if (metaEl) metaEl.textContent = projectImages[index].meta;
     }
 
-    function animate() {
-      time += 0.003;
-      var w = window.innerWidth;
-      var h = window.innerHeight;
-
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      ctx.save();
-      ctx.scale(DPR, DPR);
-
-      ctx.lineWidth = 1;
-
-      var spacing = 60;
-      var cols = Math.ceil(w / spacing);
-      var rows = Math.ceil(h / spacing);
-
-      for (var i = 0; i < cols; i++) {
-        var x = i * spacing;
-        ctx.beginPath();
-        for (var y = 0; y < h; y += 3) {
-          var dx = Math.sin(y * 0.006 + time + i * 0.4) * 5;
-          var dy = Math.sin(x * 0.006 + time * 1.1) * 2;
-          if (y === 0) {
-            ctx.moveTo(x + dx, 0 + dy);
-          } else {
-            ctx.lineTo(x + dx, y + dy);
-          }
-        }
-        var a = 0.025 + Math.sin(i * 0.3 + time * 0.6) * 0.015;
-        ctx.strokeStyle = 'rgba(245, 154, 68, ' + a + ')';
-        ctx.stroke();
-      }
-
-      for (var i = 0; i < rows; i++) {
-        var y = i * spacing;
-        ctx.beginPath();
-        for (var x = 0; x < w; x += 3) {
-          var dy = Math.sin(x * 0.006 + time * 0.85 + i * 0.6) * 5;
-          var dx = Math.sin(y * 0.006 + time * 1.05) * 2;
-          if (x === 0) {
-            ctx.moveTo(0 + dx, y + dy);
-          } else {
-            ctx.lineTo(x + dx, y + dy);
-          }
-        }
-        var a = 0.015 + Math.sin(i * 0.35 + time * 0.5) * 0.01;
-        ctx.strokeStyle = 'rgba(255, 255, 255, ' + a + ')';
-        ctx.stroke();
-      }
-
-      var glowCount = 3;
-      for (var i = 0; i < glowCount; i++) {
-        var phase = i / glowCount;
-        var nx = (Math.sin(time * 0.15 + phase * 6.28) * 0.4 + 0.5) * w;
-        var ny = (Math.cos(time * 0.12 + phase * 4.71) * 0.4 + 0.5) * h;
-        var grad = ctx.createRadialGradient(nx, ny, 0, nx, ny, 120);
-        grad.addColorStop(0, 'rgba(245, 154, 68, 0.035)');
-        grad.addColorStop(0.5, 'rgba(245, 154, 68, 0.01)');
-        grad.addColorStop(1, 'rgba(245, 154, 68, 0)');
-        ctx.fillStyle = grad;
-        ctx.beginPath();
-        ctx.arc(nx, ny, 120, 0, Math.PI * 2);
-        ctx.fill();
-      }
-
-      ctx.restore();
-      animId = requestAnimationFrame(animate);
+    function startProgressFill(index, duration) {
+      if (typeof gsap === 'undefined') return;
+      var fill = document.getElementById('hero-slide-progress-' + index);
+      if (!fill) return;
+      gsap.killTweensOf(fill);
+      gsap.set(fill, { scaleX: 0, transformOrigin: 'left center' });
+      cycleTween = gsap.to(fill, {
+        scaleX: 1,
+        duration: duration,
+        ease: 'sine.inOut',
+        onComplete: function () { goToSlide((currentIndex + 1) % totalSlides); }
+      });
     }
 
-    resize();
-    animate();
-    window.addEventListener('resize', resize);
+    function goToSlide(nextIndex) {
+      if (nextIndex === currentIndex) return;
+      if (typeof gsap === 'undefined') return;
+
+      var prevIndex = currentIndex;
+      currentIndex = nextIndex;
+
+      var prevSlide = document.getElementById('hero-bg-' + prevIndex);
+      var nextSlide = document.getElementById('hero-bg-' + nextIndex);
+      var nextImg = nextSlide ? nextSlide.querySelector('.hero-bg-img') : null;
+      if (nextImg) gsap.set(nextImg, { scale: 1.12 });
+
+      gsap.to(prevSlide, { opacity: 0, duration: 2.4, ease: 'sine.inOut' });
+      gsap.fromTo(nextSlide,
+        { opacity: 0 },
+        { opacity: 1, duration: 2.4, ease: 'sine.inOut' }
+      );
+
+      if (nextImg) {
+        gsap.to(nextImg, { scale: 1.04, duration: slideDuration, ease: 'sine.inOut' });
+      }
+
+      // Reset prev progress, start next
+      var prevFill = document.getElementById('hero-slide-progress-' + prevIndex);
+      if (prevFill) gsap.set(prevFill, { scaleX: 0, transformOrigin: 'left center' });
+
+      setActiveSlideUI(currentIndex);
+
+      if (!isPaused) {
+        startProgressFill(currentIndex, slideDuration);
+      }
+    }
 
     function initHeroAnimations() {
       if (typeof gsap === 'undefined') return;
 
-      var titleEl = document.getElementById('hero-title');
-      if (titleEl) {
-        var rawText = 'SanXiaoXing';
-        var goldStart = 3;
-        var goldEnd = 7;
-        titleEl.innerHTML = '';
-        rawText.split('').forEach(function (ch, i) {
-          var span = document.createElement('span');
-          span.className = 'hero-char';
-          span.textContent = ch;
-          span.style.display = 'inline-block';
-          span.style.willChange = 'transform, opacity';
-          if (i >= goldStart && i < goldEnd) {
-            span.style.color = 'var(--color-gold)';
-          }
-          titleEl.appendChild(span);
-        });
+      var tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
+      tl.to('#hero-issue', { opacity: 1, duration: 0.9, delay: 0.1 }, 0)
+        .to('#hero-locale', { opacity: 1, duration: 0.9 }, 0.1)
+        .to('#hero-eyebrow', { opacity: 1, duration: 0.7 }, 0.3);
 
-        var chars = titleEl.querySelectorAll('.hero-char');
-        gsap.set(chars, { y: 80, opacity: 0 });
-        gsap.to(chars, {
-          y: 0,
-          opacity: 1,
-          duration: 0.7,
-          stagger: 0.06,
-          ease: 'power3.out',
-        });
+      var lines = document.querySelectorAll('.hero-line-inner');
+      gsap.set(lines, { yPercent: 110, rotate: 4 });
+      tl.to(lines, {
+        yPercent: 0,
+        rotate: 0,
+        duration: 1.4,
+        stagger: 0.12,
+        ease: 'expo.out'
+      }, 0.4);
 
-        var subtitle = document.getElementById('hero-subtitle');
-        if (subtitle) {
-          gsap.fromTo(subtitle,
-            { y: 30, opacity: 0 },
-            { y: 0, opacity: 1, duration: 1, delay: 0.5, ease: 'power3.out' }
-          );
-        }
+      tl.to('#hero-subtitle', { opacity: 1, duration: 0.9 }, 1.2)
+        .to('#hero-image-meta', { opacity: 1, duration: 0.8 }, 1.1)
+        .to('#hero-cta', { opacity: 1, duration: 0.8 }, 1.2)
+        .to('#hero-slide-index', { opacity: 1, duration: 0.9 }, 1.0)
+        .to('#hero-rail', { opacity: 1, duration: 0.9 }, 0.8);
 
-        var scrollHint = document.getElementById('hero-scroll-hint');
-        if (scrollHint) {
-          gsap.fromTo(scrollHint,
-            { y: 15, opacity: 0 },
-            { y: 0, opacity: 1, duration: 1, delay: 1, ease: 'power3.out' }
-          );
-        }
+      var firstImg = document.querySelector('#hero-bg-0 .hero-bg-img');
+      if (firstImg) {
+        gsap.to(firstImg, { scale: 1.04, duration: slideDuration, ease: 'sine.inOut' });
       }
 
-      var orbs = document.querySelectorAll('.hero-orb');
-      orbs.forEach(function (orb) {
-        var ft = orb.getAttribute('data-float') || '1';
-        var r = ft === '1' ? 40 : ft === '2' ? 30 : 50;
-        var d = ft === '1' ? 8 : ft === '2' ? 10 : 12;
-        var sx = (Math.random() - 0.5) * r * 0.3;
-        var sy = (Math.random() - 0.5) * r * 0.3;
-        var ss = 0.92 + Math.random() * 0.16;
+      setActiveSlideUI(0);
+      startProgressFill(0, slideDuration);
 
-        gsap.set(orb, { x: sx, y: sy, scale: ss });
-
-        gsap.to(orb, {
-          x: sx + (Math.random() - 0.5) * r,
-          y: sy + (Math.random() - 0.5) * r,
-          scale: ss + (Math.random() - 0.5) * 0.25,
-          duration: d,
-          repeat: -1,
-          yoyo: true,
-          ease: 'sine.inOut',
-        });
-      });
-
-      var rings = document.querySelectorAll('.hero-ring');
-      rings.forEach(function (ring, i) {
-        gsap.set(ring, { opacity: 0.3 + i * 0.1 });
-        gsap.to(ring, {
-          rotation: 360,
-          duration: 25 + i * 10,
-          repeat: -1,
+      // Scroll-driven parallax
+      if (typeof ScrollTrigger !== 'undefined') {
+        gsap.to('#hero .hero-bg-slide img', {
+          yPercent: 10,
+          scale: 1.04,
           ease: 'none',
+          scrollTrigger: {
+            trigger: '#hero',
+            start: 'top top',
+            end: 'bottom top',
+            scrub: 0.6
+          }
         });
-        gsap.to(ring, {
-          opacity: 0.5 + i * 0.1,
-          scale: 1.02 + i * 0.01,
-          duration: 4 + i * 2,
-          repeat: -1,
-          yoyo: true,
-          ease: 'sine.inOut',
+
+        gsap.to('#hero h1', {
+          yPercent: -8,
+          opacity: 0.55,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: '#hero',
+            start: 'top top',
+            end: 'bottom top',
+            scrub: 0.8
+          }
         });
-      });
+      }
 
-      var particles = document.querySelectorAll('.hero-particle');
-      particles.forEach(function (p) {
-        var ad = 6 + Math.random() * 8;
-        var tx = (Math.random() - 0.5) * 80;
-        var ty = (Math.random() - 0.5) * 60;
+      // Click to navigate
+      for (var i = 0; i < totalSlides; i++) {
+        (function (idx) {
+          var btn = document.getElementById('hero-slide-btn-' + idx);
+          if (!btn) return;
+          btn.addEventListener('click', function () {
+            if (idx === currentIndex) return;
+            goToSlide(idx);
+          });
+        })(i);
+      }
 
-        gsap.set(p, { opacity: 0.1 + Math.random() * 0.3 });
-
-        gsap.to(p, {
-          x: tx,
-          y: ty,
-          opacity: 0.5 + Math.random() * 0.4,
-          duration: ad,
-          repeat: -1,
-          yoyo: true,
-          ease: 'sine.inOut',
-          delay: Math.random() * ad,
+      // Play / Pause toggle
+      var playBtn = document.getElementById('hero-play-toggle');
+      var playIcon = document.getElementById('hero-play-icon');
+      var pauseIcon = document.getElementById('hero-pause-icon');
+      if (playBtn) {
+        playBtn.addEventListener('click', function () {
+          isPaused = !isPaused;
+          if (isPaused) {
+            if (cycleTween) cycleTween.pause();
+            if (playIcon) playIcon.classList.add('hidden');
+            if (pauseIcon) pauseIcon.classList.remove('hidden');
+          } else {
+            if (cycleTween) cycleTween.resume();
+            if (playIcon) playIcon.classList.remove('hidden');
+            if (pauseIcon) pauseIcon.classList.add('hidden');
+          }
         });
-      });
+      }
     }
 
     if (document.readyState === 'complete') {
@@ -270,12 +352,16 @@ const { scrollHint = false } = Astro.props;
 </script>
 
 <style>
-  @keyframes scrollDot {
-    0%, 100% { opacity: 1; transform: translateY(0); }
-    50% { opacity: 0.3; transform: translateY(7px); }
+  .hero-slide-btn {
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+    padding: 0;
   }
-
-  h1 {
-    text-shadow: 0 0 80px rgba(245, 154, 68, 0.08), 0 0 30px rgba(245, 154, 68, 0.04);
+  .hero-slide-btn:hover .hero-slide-progress {
+    background: var(--color-gold);
+  }
+  .hero-slide-progress {
+    transition: background-color 0.3s ease;
   }
 </style>

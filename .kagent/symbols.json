@@ -1,0 +1,625 @@
+{
+  "symbols": {
+    "src/components/Hero.astro": {
+      "ipo_ts": 1780829413100,
+      "edit_count": 40,
+      "last_lines": 367,
+      "last_ts": 1780837798982,
+      "delisted": false,
+      "last_source": "onEdit",
+      "last_content_hash": "e37b64ed"
+    },
+    "src/components/About.astro": {
+      "ipo_ts": 1780829449230,
+      "edit_count": 7,
+      "last_lines": 192,
+      "last_ts": 1780835459470,
+      "delisted": false,
+      "last_source": "onEdit",
+      "last_content_hash": "bbd0a1b1"
+    },
+    "src/components/ProjectsContainer.astro": {
+      "ipo_ts": 1780829521717,
+      "edit_count": 6,
+      "last_lines": 339,
+      "last_ts": 1780832769768,
+      "delisted": false,
+      "last_source": "onEdit",
+      "last_content_hash": "de505c83"
+    },
+    "src/components/Footer.astro": {
+      "ipo_ts": 1780829592342,
+      "edit_count": 7,
+      "last_lines": 282,
+      "last_ts": 1780837595771,
+      "delisted": false,
+      "last_source": "onEdit",
+      "last_content_hash": "d324feb3"
+    },
+    ".astro/types.d.ts": {
+      "ipo_ts": 1780829616947,
+      "edit_count": 3,
+      "last_lines": 2,
+      "last_ts": 1780832850759,
+      "delisted": false,
+      "last_source": "onEdit",
+      "last_content_hash": "99fabaf1"
+    },
+    "dist/.DS_Store": {
+      "ipo_ts": 1780829617777,
+      "edit_count": 9,
+      "last_lines": 4,
+      "last_ts": 1780835956601,
+      "delisted": false,
+      "last_source": "onEdit",
+      "last_content_hash": "185df455"
+    },
+    "dist/assets/.DS_Store": {
+      "ipo_ts": 1780829617780,
+      "edit_count": 1,
+      "last_lines": 4,
+      "last_ts": 1780829617780,
+      "delisted": false,
+      "last_source": "onEdit",
+      "last_content_hash": "ef95760a"
+    },
+    "dist/assets/projects/bg-1.png": {
+      "ipo_ts": 1780829617789,
+      "edit_count": 1,
+      "last_lines": 649,
+      "last_ts": 1780829617789,
+      "delisted": false,
+      "last_source": "onEdit",
+      "last_content_hash": "92748660"
+    },
+    "dist/assets/projects/bg-2.png": {
+      "ipo_ts": 1780829617810,
+      "edit_count": 1,
+      "last_lines": 2047,
+      "last_ts": 1780829617810,
+      "delisted": false,
+      "last_source": "onEdit",
+      "last_content_hash": "cc8fc1cc"
+    },
+    "dist/assets/projects/bg-3.png": {
+      "ipo_ts": 1780829617843,
+      "edit_count": 1,
+      "last_lines": 3880,
+      "last_ts": 1780829617843,
+      "delisted": false,
+      "last_source": "onEdit",
+      "last_content_hash": "50a959e8"
+    },
+    "dist/assets/projects/bg-4.png": {
+      "ipo_ts": 1780829617846,
+      "edit_count": 1,
+      "last_lines": 272,
+      "last_ts": 1780829617846,
+      "delisted": false,
+      "last_source": "onEdit",
+      "last_content_hash": "315b3fc4"
+    },
+    "dist/favicon-fight_white.svg": {
+      "ipo_ts": 1780829617848,
+      "edit_count": 9,
+      "last_lines": 5858,
+      "last_ts": 1780835956646,
+      "delisted": false,
+      "last_source": "onEdit",
+      "last_content_hash": "fa49e0a8"
+    },
+    "dist/favicon.ico": {
+      "ipo_ts": 1780829617848,
+      "edit_count": 9,
+      "last_lines": 4,
+      "last_ts": 1780835956646,
+      "delisted": false,
+      "last_source": "onEdit",
+      "last_content_hash": "2c6c2b2d"
+    },
+    "dist/favicon.svg": {
+      "ipo_ts": 1780829617849,
+      "edit_count": 9,
+      "last_lines": 5185,
+      "last_ts": 1780835956648,
+      "delisted": false,
+      "last_source": "onEdit",
+      "last_content_hash": "23ce6363"
+    },
+    "dist/fonts/EmblemaOne-Regular.ttf": {
+      "ipo_ts": 1780829617850,
+      "edit_count": 1,
+      "last_lines": 162,
+      "last_ts": 1780829617850,
+      "delisted": false,
+      "last_source": "onEdit",
+      "last_content_hash": "14847b8f"
+    },
+    "dist/index.html": {
+      "ipo_ts": 1780829617851,
+      "edit_count": 10,
+      "last_lines": 649,
+      "last_ts": 1780837666541,
+      "delisted": false,
+      "last_source": "onEdit",
+      "last_content_hash": "991908fa"
+    },
+    "src/styles/global.css": {
+      "ipo_ts": 1780830251479,
+      "edit_count": 5,
+      "last_lines": 143,
+      "last_ts": 1780832603376,
+      "delisted": false,
+      "last_source": "onEdit",
+      "last_content_hash": "94f16975"
+    },
+    "src/layouts/Layout.astro": {
+      "ipo_ts": 1780830271367,
+      "edit_count": 4,
+      "last_lines": 133,
+      "last_ts": 1780837467793,
+      "delisted": false,
+      "last_source": "onEdit",
+      "last_content_hash": "14aac370"
+    },
+    "src/components/ui/blur-text-animation.tsx": {
+      "ipo_ts": 1780830587125,
+      "edit_count": 1,
+      "last_lines": 126,
+      "last_ts": 1780830587125,
+      "delisted": false,
+      "last_source": "onEdit",
+      "last_content_hash": "2e555424"
+    },
+    "src/pages/index.astro": {
+      "ipo_ts": 1780831691554,
+      "edit_count": 2,
+      "last_lines": 22,
+      "last_ts": 1780832833550,
+      "delisted": false,
+      "last_source": "onEdit",
+      "last_content_hash": "dad858f1"
+    },
+    "dist/_astro/client.BpEju3qh.js": {
+      "ipo_ts": 1780833066610,
+      "edit_count": 1,
+      "last_lines": 9,
+      "last_ts": 1780833066610,
+      "delisted": false,
+      "last_source": "onEdit",
+      "last_content_hash": "78852136"
+    },
+    "node_modules/@chenglou/pretext/LICENSE": {
+      "ipo_ts": 1780835906886,
+      "edit_count": 1,
+      "last_lines": 21,
+      "last_ts": 1780835906886,
+      "delisted": false,
+      "last_source": "onEdit",
+      "last_content_hash": "f1b9d2f8"
+    },
+    "node_modules/@chenglou/pretext/pages/demos/accordion.html": {
+      "ipo_ts": 1780835906887,
+      "edit_count": 1,
+      "last_lines": 237,
+      "last_ts": 1780835906887,
+      "delisted": false,
+      "last_source": "onEdit",
+      "last_content_hash": "56d4bbfc"
+    },
+    "node_modules/@chenglou/pretext/pages/demos/bubbles.html": {
+      "ipo_ts": 1780835906887,
+      "edit_count": 1,
+      "last_lines": 358,
+      "last_ts": 1780835906887,
+      "delisted": false,
+      "last_source": "onEdit",
+      "last_content_hash": "7c19a69"
+    },
+    "node_modules/@chenglou/pretext/package.json": {
+      "ipo_ts": 1780835906888,
+      "edit_count": 1,
+      "last_lines": 90,
+      "last_ts": 1780835906888,
+      "delisted": false,
+      "last_source": "onEdit",
+      "last_content_hash": "12a1c8dd"
+    },
+    "node_modules/@chenglou/pretext/pages/demos/dynamic-layout.html": {
+      "ipo_ts": 1780835906888,
+      "edit_count": 1,
+      "last_lines": 182,
+      "last_ts": 1780835906888,
+      "delisted": false,
+      "last_source": "onEdit",
+      "last_content_hash": "a14d6518"
+    },
+    "node_modules/@chenglou/pretext/pages/demos/editorial-engine.html": {
+      "ipo_ts": 1780835906888,
+      "edit_count": 1,
+      "last_lines": 81,
+      "last_ts": 1780835906888,
+      "delisted": false,
+      "last_source": "onEdit",
+      "last_content_hash": "e68e8593"
+    },
+    "node_modules/@chenglou/pretext/pages/demos/index.html": {
+      "ipo_ts": 1780835906889,
+      "edit_count": 1,
+      "last_lines": 147,
+      "last_ts": 1780835906889,
+      "delisted": false,
+      "last_source": "onEdit",
+      "last_content_hash": "a7ac7d46"
+    },
+    "node_modules/@chenglou/pretext/pages/demos/justification-comparison.html": {
+      "ipo_ts": 1780835906890,
+      "edit_count": 1,
+      "last_lines": 180,
+      "last_ts": 1780835906890,
+      "delisted": false,
+      "last_source": "onEdit",
+      "last_content_hash": "aca34929"
+    },
+    "node_modules/@chenglou/pretext/pages/demos/markdown-chat.html": {
+      "ipo_ts": 1780835906890,
+      "edit_count": 1,
+      "last_lines": 290,
+      "last_ts": 1780835906890,
+      "delisted": false,
+      "last_source": "onEdit",
+      "last_content_hash": "91631c73"
+    },
+    "node_modules/@chenglou/pretext/pages/demos/masonry/index.html": {
+      "ipo_ts": 1780835906891,
+      "edit_count": 1,
+      "last_lines": 26,
+      "last_ts": 1780835906891,
+      "delisted": false,
+      "last_source": "onEdit",
+      "last_content_hash": "109d8bae"
+    },
+    "node_modules/@chenglou/pretext/pages/demos/rich-note.html": {
+      "ipo_ts": 1780835906891,
+      "edit_count": 1,
+      "last_lines": 200,
+      "last_ts": 1780835906891,
+      "delisted": false,
+      "last_source": "onEdit",
+      "last_content_hash": "921694f5"
+    },
+    "node_modules/@chenglou/pretext/pages/demos/variable-typographic-ascii.html": {
+      "ipo_ts": 1780835906892,
+      "edit_count": 1,
+      "last_lines": 86,
+      "last_ts": 1780835906892,
+      "delisted": false,
+      "last_source": "onEdit",
+      "last_content_hash": "d7cbc8b9"
+    },
+    "node_modules/@chenglou/pretext/CHANGELOG.md": {
+      "ipo_ts": 1780835907293,
+      "edit_count": 1,
+      "last_lines": 90,
+      "last_ts": 1780835907293,
+      "delisted": false,
+      "last_source": "onEdit",
+      "last_content_hash": "4aa29e69"
+    },
+    "node_modules/@chenglou/pretext/README.md": {
+      "ipo_ts": 1780835907298,
+      "edit_count": 1,
+      "last_lines": 248,
+      "last_ts": 1780835907298,
+      "delisted": false,
+      "last_source": "onEdit",
+      "last_content_hash": "34be4be0"
+    },
+    "node_modules/@chenglou/pretext/pages/assets/claude-symbol.svg": {
+      "ipo_ts": 1780835907298,
+      "edit_count": 1,
+      "last_lines": 7,
+      "last_ts": 1780835907298,
+      "delisted": false,
+      "last_source": "onEdit",
+      "last_content_hash": "d5472362"
+    },
+    "node_modules/@chenglou/pretext/pages/assets/openai-symbol.svg": {
+      "ipo_ts": 1780835907299,
+      "edit_count": 1,
+      "last_lines": 5,
+      "last_ts": 1780835907299,
+      "delisted": false,
+      "last_source": "onEdit",
+      "last_content_hash": "900c05ec"
+    },
+    "node_modules/@chenglou/pretext/pages/demos/accordion.ts": {
+      "ipo_ts": 1780835907299,
+      "edit_count": 1,
+      "last_lines": 227,
+      "last_ts": 1780835907299,
+      "delisted": false,
+      "last_source": "onEdit",
+      "last_content_hash": "a209da"
+    },
+    "node_modules/@chenglou/pretext/pages/demos/masonry/shower-thoughts.json": {
+      "ipo_ts": 1780835907301,
+      "edit_count": 1,
+      "last_lines": 1,
+      "last_ts": 1780835907301,
+      "delisted": false,
+      "last_source": "onEdit",
+      "last_content_hash": "8e466852"
+    },
+    "node_modules/@chenglou/pretext/src/analysis.ts": {
+      "ipo_ts": 1780835907435,
+      "edit_count": 1,
+      "last_lines": 1397,
+      "last_ts": 1780835907435,
+      "delisted": false,
+      "last_source": "onEdit",
+      "last_content_hash": "9e716926"
+    },
+    "node_modules/@chenglou/pretext/pages/demos/bubbles-shared.ts": {
+      "ipo_ts": 1780835907701,
+      "edit_count": 1,
+      "last_lines": 107,
+      "last_ts": 1780835907701,
+      "delisted": false,
+      "last_source": "onEdit",
+      "last_content_hash": "e01d4250"
+    },
+    "node_modules/@chenglou/pretext/pages/demos/bubbles.ts": {
+      "ipo_ts": 1780835907705,
+      "edit_count": 1,
+      "last_lines": 121,
+      "last_ts": 1780835907705,
+      "delisted": false,
+      "last_source": "onEdit",
+      "last_content_hash": "615ff66e"
+    },
+    "node_modules/@chenglou/pretext/pages/demos/dynamic-layout-text.ts": {
+      "ipo_ts": 1780835907706,
+      "edit_count": 1,
+      "last_lines": 4,
+      "last_ts": 1780835907706,
+      "delisted": false,
+      "last_source": "onEdit",
+      "last_content_hash": "ac9161c9"
+    },
+    "node_modules/@chenglou/pretext/pages/demos/dynamic-layout.ts": {
+      "ipo_ts": 1780835907707,
+      "edit_count": 1,
+      "last_lines": 922,
+      "last_ts": 1780835907707,
+      "delisted": false,
+      "last_source": "onEdit",
+      "last_content_hash": "93ee6d59"
+    },
+    "node_modules/@chenglou/pretext/pages/demos/editorial-engine.ts": {
+      "ipo_ts": 1780835907709,
+      "edit_count": 1,
+      "last_lines": 968,
+      "last_ts": 1780835907709,
+      "delisted": false,
+      "last_source": "onEdit",
+      "last_content_hash": "ed9f666"
+    },
+    "node_modules/@chenglou/pretext/pages/demos/justification-comparison.data.ts": {
+      "ipo_ts": 1780835907711,
+      "edit_count": 1,
+      "last_lines": 147,
+      "last_ts": 1780835907711,
+      "delisted": false,
+      "last_source": "onEdit",
+      "last_content_hash": "b2fb51f8"
+    },
+    "node_modules/@chenglou/pretext/pages/demos/justification-comparison.model.ts": {
+      "ipo_ts": 1780835907713,
+      "edit_count": 1,
+      "last_lines": 600,
+      "last_ts": 1780835907713,
+      "delisted": false,
+      "last_source": "onEdit",
+      "last_content_hash": "5d6d1a49"
+    },
+    "node_modules/@chenglou/pretext/pages/demos/justification-comparison.ts": {
+      "ipo_ts": 1780835907714,
+      "edit_count": 1,
+      "last_lines": 77,
+      "last_ts": 1780835907714,
+      "delisted": false,
+      "last_source": "onEdit",
+      "last_content_hash": "1b0bdb8f"
+    },
+    "node_modules/@chenglou/pretext/pages/demos/justification-comparison.ui.ts": {
+      "ipo_ts": 1780835907716,
+      "edit_count": 1,
+      "last_lines": 366,
+      "last_ts": 1780835907716,
+      "delisted": false,
+      "last_source": "onEdit",
+      "last_content_hash": "f06119e5"
+    },
+    "node_modules/@chenglou/pretext/pages/demos/markdown-chat.data.ts": {
+      "ipo_ts": 1780835907718,
+      "edit_count": 1,
+      "last_lines": 263,
+      "last_ts": 1780835907718,
+      "delisted": false,
+      "last_source": "onEdit",
+      "last_content_hash": "4192c22b"
+    },
+    "node_modules/@chenglou/pretext/pages/demos/markdown-chat.model.ts": {
+      "ipo_ts": 1780835907719,
+      "edit_count": 1,
+      "last_lines": 1090,
+      "last_ts": 1780835907719,
+      "delisted": false,
+      "last_source": "onEdit",
+      "last_content_hash": "e80b2634"
+    },
+    "node_modules/@chenglou/pretext/pages/demos/markdown-chat.ts": {
+      "ipo_ts": 1780835907720,
+      "edit_count": 1,
+      "last_lines": 395,
+      "last_ts": 1780835907720,
+      "delisted": false,
+      "last_source": "onEdit",
+      "last_content_hash": "c4a34ce6"
+    },
+    "node_modules/@chenglou/pretext/pages/demos/masonry/index.ts": {
+      "ipo_ts": 1780835907721,
+      "edit_count": 1,
+      "last_lines": 161,
+      "last_ts": 1780835907721,
+      "delisted": false,
+      "last_source": "onEdit",
+      "last_content_hash": "5416dd79"
+    },
+    "node_modules/@chenglou/pretext/pages/demos/rich-note.model.ts": {
+      "ipo_ts": 1780835907722,
+      "edit_count": 1,
+      "last_lines": 198,
+      "last_ts": 1780835907722,
+      "delisted": false,
+      "last_source": "onEdit",
+      "last_content_hash": "97ffe1d4"
+    },
+    "node_modules/@chenglou/pretext/pages/demos/rich-note.ts": {
+      "ipo_ts": 1780835907723,
+      "edit_count": 1,
+      "last_lines": 123,
+      "last_ts": 1780835907723,
+      "delisted": false,
+      "last_source": "onEdit",
+      "last_content_hash": "5f9c270a"
+    },
+    "node_modules/@chenglou/pretext/pages/demos/svg.d.ts": {
+      "ipo_ts": 1780835907724,
+      "edit_count": 1,
+      "last_lines": 4,
+      "last_ts": 1780835907724,
+      "delisted": false,
+      "last_source": "onEdit",
+      "last_content_hash": "c96ef0d3"
+    },
+    "node_modules/@chenglou/pretext/pages/demos/variable-typographic-ascii.ts": {
+      "ipo_ts": 1780835907726,
+      "edit_count": 1,
+      "last_lines": 365,
+      "last_ts": 1780835907726,
+      "delisted": false,
+      "last_source": "onEdit",
+      "last_content_hash": "c7b2f2ec"
+    },
+    "node_modules/@chenglou/pretext/pages/demos/wrap-geometry.ts": {
+      "ipo_ts": 1780835907727,
+      "edit_count": 1,
+      "last_lines": 328,
+      "last_ts": 1780835907727,
+      "delisted": false,
+      "last_source": "onEdit",
+      "last_content_hash": "a7660310"
+    },
+    "node_modules/@chenglou/pretext/src/bidi.ts": {
+      "ipo_ts": 1780835907728,
+      "edit_count": 1,
+      "last_lines": 175,
+      "last_ts": 1780835907728,
+      "delisted": false,
+      "last_source": "onEdit",
+      "last_content_hash": "efa1a018"
+    },
+    "node_modules/@chenglou/pretext/src/layout.ts": {
+      "ipo_ts": 1780835907729,
+      "edit_count": 1,
+      "last_lines": 874,
+      "last_ts": 1780835907729,
+      "delisted": false,
+      "last_source": "onEdit",
+      "last_content_hash": "61552f0f"
+    },
+    "node_modules/@chenglou/pretext/src/line-break.ts": {
+      "ipo_ts": 1780835907730,
+      "edit_count": 1,
+      "last_lines": 1168,
+      "last_ts": 1780835907730,
+      "delisted": false,
+      "last_source": "onEdit",
+      "last_content_hash": "2a62c2f5"
+    },
+    "node_modules/@chenglou/pretext/src/line-text.ts": {
+      "ipo_ts": 1780835907731,
+      "edit_count": 1,
+      "last_lines": 107,
+      "last_ts": 1780835907731,
+      "delisted": false,
+      "last_source": "onEdit",
+      "last_content_hash": "281655da"
+    },
+    "node_modules/@chenglou/pretext/src/measurement.ts": {
+      "ipo_ts": 1780835907732,
+      "edit_count": 1,
+      "last_lines": 290,
+      "last_ts": 1780835907732,
+      "delisted": false,
+      "last_source": "onEdit",
+      "last_content_hash": "7621b58f"
+    },
+    "node_modules/@chenglou/pretext/src/rich-inline.ts": {
+      "ipo_ts": 1780835907732,
+      "edit_count": 1,
+      "last_lines": 518,
+      "last_ts": 1780835907732,
+      "delisted": false,
+      "last_source": "onEdit",
+      "last_content_hash": "c31243be"
+    },
+    "node_modules/@chenglou/pretext/src/text-modules.d.ts": {
+      "ipo_ts": 1780835907733,
+      "edit_count": 1,
+      "last_lines": 4,
+      "last_ts": 1780835907733,
+      "delisted": false,
+      "last_source": "onEdit",
+      "last_content_hash": "8b4180bd"
+    },
+    "node_modules/@chenglou/pretext/src/generated/bidi-data.ts": {
+      "ipo_ts": 1780835907734,
+      "edit_count": 1,
+      "last_lines": 998,
+      "last_ts": 1780835907734,
+      "delisted": false,
+      "last_source": "onEdit",
+      "last_content_hash": "1a987ab1"
+    },
+    "package.json": {
+      "ipo_ts": 1780835907734,
+      "edit_count": 1,
+      "last_lines": 27,
+      "last_ts": 1780835907734,
+      "delisted": false,
+      "last_source": "onEdit",
+      "last_content_hash": "b42c8a3b"
+    },
+    "dist/_astro/About.astro_astro_type_script_index_0_lang.DnKnSudB.js": {
+      "ipo_ts": 1780835956607,
+      "edit_count": 1,
+      "last_lines": 4,
+      "last_ts": 1780835956607,
+      "delisted": false,
+      "last_source": "onEdit",
+      "last_content_hash": "f5154862"
+    },
+    "dist/_astro/index.CIMcH5wB.css": {
+      "ipo_ts": 1780835956609,
+      "edit_count": 1,
+      "last_lines": 1,
+      "last_ts": 1780835956609,
+      "delisted": false,
+      "last_source": "onEdit",
+      "last_content_hash": "ca6f5e3f"
+    }
+  }
+}

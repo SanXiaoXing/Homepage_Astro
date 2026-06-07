@@ -6,8 +6,8 @@ const socials = [
 ];
 ---
 
-<div id="footer-curtain" class="relative h-screen w-full" style="clip-path:polygon(0% 0,100% 0%,100% 100%,0 100%)">
-  <footer id="contact" class="fixed bottom-0 left-0 flex h-screen w-full flex-col justify-between overflow-hidden bg-bg text-text footer-wrapper">
+<div id="contact" class="relative h-screen w-full" style="clip-path:polygon(0% 0,100% 0%,100% 100%,0 100%)">
+  <footer class="fixed bottom-0 left-0 flex h-screen w-full flex-col justify-between overflow-hidden bg-bg text-text footer-wrapper">
     
     <div class="footer-aurora absolute left-1/2 top-1/2 h-[60vh] w-[80vw] -translate-x-1/2 -translate-y-1/2 animate-footer-breathe rounded-[50%] blur-[80px] pointer-events-none z-0"></div>
     <div class="footer-bg-grid absolute inset-0 z-0 pointer-events-none"></div>
@@ -95,7 +95,7 @@ const socials = [
 
     gsap.registerPlugin(ScrollTrigger);
 
-    var curtain = document.getElementById('footer-curtain');
+    var curtain = document.getElementById('contact');
     var giantText = document.getElementById('footer-giant-text');
     var content = document.getElementById('footer-content');
     var links = document.getElementById('footer-links');
@@ -186,7 +186,6 @@ const socials = [
     });
   })();
 </script>
-
 <style>
   .footer-wrapper {
     font-family: 'Emblema One', 'Plus Jakarta Sans', sans-serif;
@@ -256,6 +255,7 @@ const socials = [
     border-color: rgba(245, 154, 68, 0.4);
     box-shadow:
       0 20px 40px -10px rgba(5, 5, 5, 0.7),
+      0 0 20px rgba(245, 154, 68, 0.06),
       inset 0 1px 1px rgba(245, 154, 68, 0.2);
   }
 
@@ -277,6 +277,6 @@ const socials = [
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
-    filter: drop-shadow(0px 0px 20px rgba(245, 154, 68, 0.12));
+    filter: drop-shadow(0px 0px 20px rgba(245, 154, 68, 0.12)) drop-shadow(0px 0px 60px rgba(245, 154, 68, 0.05));
   }
 </style>

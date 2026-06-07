@@ -4,17 +4,17 @@ const projects = [
     id: 0,
     title: 'Nebula',
     subtitle: 'Blog',
-    tag: 'Writing · Growth',
+    tag: 'Writing &middot; Growth',
     description: 'My personal blog documenting technology insights, coding tutorials, and life reflections. A space where I share what I learn and how I grow.',
     image: '/assets/projects/bg-1.png',
-    color: '#f59a44',
+    color: '#c8944a',
     link: 'https://blog.sanxiaoxing.cn',
   },
   {
     id: 1,
     title: 'Constellation',
     subtitle: 'Daily',
-    tag: 'Life · Tools',
+    tag: 'Life &middot; Tools',
     description: 'My daily blog capturing tool discoveries, productivity tips, and funny moments from everyday life. Random thoughts and useful finds all in one place.',
     image: '/assets/projects/bg-2.png',
     color: '#6b8fa3',
@@ -24,7 +24,7 @@ const projects = [
     id: 2,
     title: 'Eclipse',
     subtitle: 'Github',
-    tag: 'Open Source · Repos',
+    tag: 'Open Source &middot; Repos',
     description: 'My GitHub homepage showcasing commit history, contributions, and curated repositories. Explore my open-source work and favorite projects.',
     image: '/assets/projects/bg-3.png',
     color: '#c08a6b',
@@ -34,7 +34,7 @@ const projects = [
     id: 3,
     title: 'Nova',
     subtitle: 'ChatRoom',
-    tag: 'Social · Anonymous',
+    tag: 'Social &middot; Anonymous',
     description: 'An anonymous chat room where you can join randomly generated rooms and chat freely. Meet strangers, share thoughts, and connect without revealing your identity.',
     image: '/assets/projects/bg-4.png',
     color: '#a36b8f',
@@ -50,73 +50,84 @@ const totalProjects = projects.length;
     <div class="sticky top-0 h-screen flex items-center overflow-hidden will-change-transform" id="projects-pin">
       <div class="absolute inset-0 bg-bg z-0"></div>
 
-      <div class="absolute inset-0 z-[1] pointer-events-none will-change-auto" id="ambient-overlay" style="background: radial-gradient(ellipse at 50% 50%, rgba(245,154,68,0.06) 0%, transparent 60%);"></div>
+      <div class="absolute inset-0 z-[1] pointer-events-none will-change-auto" id="ambient-overlay" style="background: radial-gradient(ellipse at 50% 50%, rgba(200,148,74,0.06) 0%, transparent 60%);"></div>
 
-      <div class="relative z-10 w-full max-w-6xl mx-auto px-6 sm:px-12 py-16">
-        <div class="mb-14 sm:mb-20">
-          <span id="projects-label" class="text-gold text-sm tracking-[0.3em] uppercase font-medium">Projects</span>
-          <h2 id="projects-heading" class="font-emblema text-3xl sm:text-4xl lg:text-5xl leading-[1.1] mt-2 text-text">
+      <div class="relative z-10 w-full max-w-7xl mx-auto px-6 sm:px-12 py-16">
+        <!-- Section Header -->
+        <div class="mb-12 sm:mb-20">
+          <span id="projects-label" class="inline-block px-3 py-1 rounded-full border border-gold/15 bg-gold/[0.03] text-gold text-[10px] tracking-[0.25em] uppercase font-medium">
+            Projects
+          </span>
+          <h2 id="projects-heading" class="font-emblema text-3xl sm:text-4xl lg:text-5xl leading-[1.05] mt-6 text-text">
             <span class="projects-heading-word inline-block">Selected</span> <span class="projects-heading-word inline-block text-gold">Works</span>
           </h2>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
-          <div class="relative aspect-[4/3] w-full max-w-xl rounded-2xl overflow-hidden shadow-2xl shadow-black/40 ring-1 ring-white/5">
-            {
-              projects.map((p, i) => (
-                <div
-                  class="project-image absolute inset-0 will-change-transform will-change-opacity"
-                  id={`project-img-${i}`}
-                  style={`opacity: ${i === 0 ? 1 : 0}; visibility: ${i === 0 ? 'visible' : 'hidden'};`}
-                >
-                  <img
-                    src={p.image}
-                    alt={p.title}
-                    class="w-full h-full object-cover"
-                    loading={i === 0 ? 'eager' : 'lazy'}
-                    width="1920"
-                    height="1080"
-                  />
-                </div>
-              ))
-            }
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+          <!-- Image Container with Double-Bezel -->
+          <div class="lg:col-span-7">
+            <div class="relative rounded-2xl p-1.5 bg-white/[0.03] ring-1 ring-white/[0.06] shadow-2xl shadow-black/40">
+              <div class="relative aspect-[4/3] w-full rounded-[calc(1rem-0.375rem)] overflow-hidden">
+                {
+                  projects.map((p, i) => (
+                    <div
+                      class="project-image absolute inset-0 will-change-transform will-change-opacity"
+                      id={`project-img-${i}`}
+                      style={`opacity: ${i === 0 ? 1 : 0}; visibility: ${i === 0 ? 'visible' : 'hidden'};`}
+                    >
+                      <img
+                        src={p.image}
+                        alt={p.title}
+                        class="w-full h-full object-cover"
+                        loading={i === 0 ? 'eager' : 'lazy'}
+                        width="1920"
+                        height="1080"
+                      />
+                    </div>
+                  ))
+                }
+              </div>
+            </div>
           </div>
 
-          <div class="relative min-h-[320px]">
+          <!-- Project Info -->
+          <div class="lg:col-span-5 relative min-h-[340px]">
             {
               projects.map((p, i) => (
                 <div
-                  class="project-slide absolute left-0 w-full will-change-transform will-change-opacity"
+                  class="project-slide absolute inset-0 w-full will-change-transform will-change-opacity"
                   id={`project-slide-${i}`}
                   style={`opacity: ${i === 0 ? 1 : 0}; visibility: ${i === 0 ? 'visible' : 'hidden'};`}
                 >
-                  <div class="flex items-center gap-4 mb-6">
-                    <span class="text-5xl sm:text-6xl lg:text-7xl font-emblema text-gold/20 leading-none">
+                  <div class="flex items-center gap-3 mb-5">
+                    <span class="text-6xl sm:text-7xl font-emblema text-gold/15 leading-none">
                       {String(i + 1).padStart(2, '0')}
                     </span>
-                    <span class="w-8 h-[1px] bg-gold/30"></span>
-                    <span class="text-xs tracking-[0.2em] uppercase text-muted-2">Project</span>
                   </div>
-                  <h3 class="text-3xl sm:text-4xl lg:text-5xl font-emblema text-text leading-tight">
+                  <h3 class="text-3xl sm:text-4xl font-emblema text-text leading-tight">
                     {p.title}
-                    <span class="text-gold/60 ml-3 text-2xl sm:text-3xl">{p.subtitle}</span>
+                    <span class="text-gold/50 ml-2 text-xl sm:text-2xl">{p.subtitle}</span>
                   </h3>
-                  <div class="mt-5">
-                    <span class="inline-block px-3 py-1 border border-gold/20 text-xs tracking-[0.15em] text-gold rounded-full">
+                  <div class="mt-4">
+                    <span class="inline-block px-3 py-1 rounded-full border border-gold/15 bg-gold/[0.03] text-gold text-[10px] tracking-[0.15em] uppercase">
                       {p.tag}
                     </span>
                   </div>
-                  <p class="mt-7 text-muted leading-relaxed text-base sm:text-lg max-w-lg">
+                  <p class="mt-6 text-muted leading-relaxed text-sm sm:text-base max-w-md">
                     {p.description}
                   </p>
                   <a
                     href={p.link}
-                    class="mt-8 inline-flex items-center gap-2 px-6 py-3 bg-gold/10 hover:bg-gold/20 border border-gold/30 hover:border-gold/50 text-gold text-sm tracking-wider rounded-full transition-all duration-300"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="group mt-8 inline-flex items-center gap-3 px-6 py-3 bg-gold/[0.06] hover:bg-gold/[0.12] border border-gold/20 hover:border-gold/40 text-gold text-sm tracking-wider rounded-full transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.97]"
                   >
                     <span>View Project</span>
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                    </svg>
+                    <span class="w-6 h-6 rounded-full bg-gold/10 flex items-center justify-center group-hover:translate-x-0.5 transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]">
+                      <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                      </svg>
+                    </span>
                   </a>
                 </div>
               ))
@@ -125,18 +136,19 @@ const totalProjects = projects.length;
         </div>
       </div>
 
-      <div class="absolute right-8 sm:right-12 top-1/2 -translate-y-1/2 z-30 hidden md:flex flex-col items-center gap-4">
+      <!-- Dot Navigation -->
+      <div class="absolute right-8 sm:right-12 top-1/2 -translate-y-1/2 z-30 hidden md:flex flex-col items-center gap-3">
         {
           projects.map((p, i) => (
             <div
-              class="project-dot w-2 h-2 rounded-full cursor-pointer will-change-transform"
+              class="project-dot w-2 h-2 rounded-full cursor-pointer will-change-transform transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]"
               id={`project-dot-${i}`}
-              style={`background: ${i === 0 ? projects[0].color : 'rgba(255,255,255,0.15)'}; transform: scale(${i === 0 ? 1.5 : 1});`}
+              style={`background: ${i === 0 ? projects[0].color : 'rgba(255,255,255,0.12)'}; transform: scale(${i === 0 ? 1.5 : 1});`}
               data-index={i}
             ></div>
           ))
         }
-        <span class="text-muted-2 text-[10px] tracking-[0.2em] uppercase mt-2" id="project-counter">01 / 04</span>
+        <span class="text-muted-2 text-[10px] tracking-[0.2em] uppercase mt-2 font-medium" id="project-counter">01 / 04</span>
       </div>
     </div>
   </div>
@@ -161,7 +173,7 @@ const totalProjects = projects.length;
       var overlay = document.getElementById('ambient-overlay');
 
       if (oldDot) {
-        gsap.set(oldDot, { background: 'rgba(255,255,255,0.15)', scale: 1 });
+        gsap.set(oldDot, { background: 'rgba(255,255,255,0.12)', scale: 1 });
       }
       if (newDot) {
         gsap.set(newDot, { background: projects[index].color, scale: 1.5 });
@@ -274,12 +286,8 @@ const totalProjects = projects.length;
           var st = ScrollTrigger.getAll().filter(function (t) {
             return t.vars && t.vars.id === 'projects-trigger';
           })[0];
-          if (!st) {
-            st = ScrollTrigger.getAll()[0];
-          }
-          if (st) {
-            st.scroll(st.start + progress * (st.end - st.start));
-          }
+          if (!st) { st = ScrollTrigger.getAll()[0]; }
+          if (st) { st.scroll(st.start + progress * (st.end - st.start)); }
           setTimeout(function () { _manualNav = false; }, 1500);
         }
       }
@@ -324,16 +332,8 @@ const totalProjects = projects.length;
 </script>
 
 <style is:global>
-  .will-change-transform {
-    will-change: transform;
-  }
-  .will-change-opacity {
-    will-change: opacity;
-  }
-  .will-change-auto {
-    will-change: auto;
-  }
-  .projects-heading-word {
-    will-change: transform, opacity;
-  }
+  .will-change-transform { will-change: transform; }
+  .will-change-opacity { will-change: opacity; }
+  .will-change-auto { will-change: auto; }
+  .projects-heading-word { will-change: transform, opacity; }
 </style>
